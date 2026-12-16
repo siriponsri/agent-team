@@ -8,12 +8,12 @@ with tempfile.TemporaryDirectory(prefix='mv-reader-',dir=r) as tmp:
   src=r/'web'/n if not n.endswith('svg') else r/'web/public'/n
   shutil.copyfile(src,w/n)
  s=(r/'web/Voyage.tsx').read_text(encoding='utf8')
- assert hashlib.sha256(s.encode()).hexdigest()=='c24e958b47bb874b210f25a79907acec0867d2a9efd98c08b2e1fca6fbb981be'
+ assert hashlib.sha256(s.encode()).hexdigest()=='5698f08cd74d24131963d77e1834a2a4c77a0ccc806719efe4fd2c22c5c69f04'
  lines=s.splitlines()
- skip=set([249,250,251,0,2,116,118,272,273,336,498,*range(123,139),*range(141,169),*range(505,517)])
- src='\n'.join(l for i,l in enumerate(lines[:633]) if i not in skip)
+ skip=set([261,262,263,0,2,117,119,*range(284,287),349,511,*range(134,150),*range(152,180),*range(518,530)])
+ src='\n'.join(l for i,l in enumerate(lines[:647]) if i not in skip)
  src=src.replace('const source = useRemote("/voyage", 10000),','const source = useRemote();').replace('[find, setFind] = useState(""),','[find, setFind] = useState("");')
- src=src.replace('export default function Voyage({ en, admin }: { en: boolean; admin: boolean }) {','export default function Voyage(){const en=false,admin=false;')
+ src=src.replace('export default function Voyage({ en, admin, projection = false }: { en: boolean; admin: boolean; projection?: boolean }) {','export default function Voyage(){const en=false,admin=false,projection=false;')
  src=src[:src.index('  function download()')]+src[src.index('  const badge ='):]
  src=src.replace('\u3000\u00b7\u3000',', ').replace(' \u00b7 ', ', ').replace('"\u2014"','"No data"')
  src=src.replace('<Load source={source} />','<Load source={source} />').replace('{source.data && (','{source.data && servers.length>0 && (')

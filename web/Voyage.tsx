@@ -39,6 +39,7 @@ type Model = {
   name: string;
   runtime: string;
   status: string;
+  allocations?: Record<string, number>;
   latency?: number;
   tokensPerSec?: number;
   queue?: number;
@@ -112,12 +113,22 @@ function Meter({
   );
 }
 
-export default function Voyage({ en, admin }: { en: boolean; admin: boolean }) {
+export default function Voyage({ en, admin, projection = false }: { en: boolean; admin: boolean; projection?: boolean }) {
   const t = (th: string, english: string) => (en ? english : th);
-  const recent = useRemote("/jobs?limit=5", 10000);
+  const recent = useRemote(projection ? "" : "/jobs?limit=5", 10000);
   const source = useRemote("/voyage", 10000),
     action = useAction();
-  const servers: Host[] = source.data?.servers ?? [],
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    if (!projection) return;
+    const tick = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(tick);
+  }, [projection]);
+  const servers: Host[] = (source.data?.servers ?? []).map((h: Host) => {
+    if (!projection) return h;
+    const age = now - Date.parse(h.lastSeen ?? "");
+    return age >= -5000 && age <= 25000 ? h : {...h, online:false, sample:null, history:[]};
+  }),
     aliases: Alias[] = source.data?.models ?? [];
   const [filter, setFilter] = useState(""),
     [find, setFind] = useState(""),
@@ -190,6 +201,7 @@ export default function Voyage({ en, admin }: { en: boolean; admin: boolean }) {
       ),
   );
   const labels: Record<string, string> = {
+    resident: t("อยู่ในหน่วยความจำ", "Resident"),
     loaded: t("โหลดแล้ว", "Loaded"),
     available: t("มีในเครื่อง", "Available"),
     offline: t("ออฟไลน์", "Offline"),
@@ -270,8 +282,9 @@ export default function Voyage({ en, admin }: { en: boolean; admin: boolean }) {
   }
   return (
     <section className="stack voyage" aria-label="ModelVoyage">
+      {projection ? <p>ModelVoyage / QML ดูสถานะเท่านั้น ข้อมูลการใช้หน่วยความจำไม่ได้ยืนยันว่ามีคำขออยู่</p> : <>
       <a href="#receipts">{t("ค้นหาผลทดสอบ", "Find test results")}</a>
-      <Fleet en={en}/>
+      <Fleet en={en}/></>}
       <div className="spread">
         <div>
           <h1>{t("ภาพรวมระบบ", "System overview")}</h1>
@@ -333,8 +346,8 @@ export default function Voyage({ en, admin }: { en: boolean; admin: boolean }) {
               </button>
             </div>
           )}
-          {!!servers.length && <ResourceChart servers={servers} en={en} />}
-          {servers.length > 0 && <Topology en={en} />}
+          {!!servers.length && <ResourceChart servers={servers} en={en} zeroBased={projection} />}
+          {!projection && servers.length > 0 && <Topology en={en} />}
           <details className="mv-detail" ref={details} open={!servers.length}>
             <summary>
               <Server size={18} />
@@ -464,7 +477,7 @@ export default function Voyage({ en, admin }: { en: boolean; admin: boolean }) {
                           <div key={g.uuid || i} className="mv-device">
                             <div className="spread">
                               <b title={g.uuid}>
-                                GPU {i + 1} · {g.name}
+                                GPU {projection ? i : i + 1} · {g.name}
                               </b>
                               <small>
                                 {fmt(g.temp, " °C")} · {fmt(g.watts, " W")}
@@ -496,18 +509,18 @@ export default function Voyage({ en, admin }: { en: boolean; admin: boolean }) {
               })}
             </div>
           </details>
-          {!servers.length && <Topology en={en} />}
+          {!projection && !servers.length && <Topology en={en} />}
           <section className="card stack mv-table">
             <div className="spread">
               <h2>
-                <Boxes size={19} /> {t("โมเดลทั้งหมด", "All models")} (
+                <Boxes size={19} /> {projection ? "โปรเซสที่ใช้ GPU" : t("โมเดลทั้งหมด", "All models")} (
                 {visible.length})
               </h2>
               <div className="row">
-                <a href="/compare/" target="_blank" rel="noopener">
+                {!projection && <a href="/compare/" target="_blank" rel="noopener">
                   {t("เปรียบเทียบภาพจำลอง", "Simulated image comparison")}{" "}
                   <ArrowUpRight size={14} />
-                </a>
+                </a>}
                 {servers.length > 0 && (
                   <button onClick={download}>
                     <Download size={15} />
@@ -584,6 +597,7 @@ export default function Voyage({ en, admin }: { en: boolean; admin: boolean }) {
                   </summary>
                   <div className="spread">
                     <small>
+                      {Object.entries(live?.allocations ?? {}).map(([id, mb]) => <span key={id} style={{display:"block",overflowWrap:"anywhere"}}>{id} / {mb} MiB</span>)}
                       {m?.runtime || "—"} ·{" "}
                       {a?.match || t("พบอัตโนมัติ", "Auto-discovered")}
                     </small>
@@ -631,7 +645,7 @@ export default function Voyage({ en, admin }: { en: boolean; admin: boolean }) {
           </section>
         </>
       )}
-      <section className="card stack">
+      {!projection && <section className="card stack">
         <div className="spread">
           <h2>{t("งานล่าสุดของทีม", "Recent team jobs")}</h2>
           <a href="#home">{t("ดูงานทั้งหมด", "All jobs")}</a>
@@ -646,7 +660,7 @@ export default function Voyage({ en, admin }: { en: boolean; admin: boolean }) {
             <span className="badge">{j.state}</span>
           </a>
         ))}
-      </section>
+      </section>}
       {admin && editor && (
         <dialog
           className="mv-dialog"

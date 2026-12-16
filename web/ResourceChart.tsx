@@ -67,7 +67,9 @@ function trace(points: Reading[], key: "gpu" | "cpu", id: string) {
 export default function ResourceChart({
   servers,
   en,
+  zeroBased = false,
 }: {
+  zeroBased?: boolean;
   servers: Host[];
   en: boolean;
 }) {
@@ -348,7 +350,7 @@ export default function ResourceChart({
           <div className="rc-device" key={g.uuid || i}>
             <div className="rc-line">
               <b title={g.uuid}>
-                GPU {String(i + 1).padStart(2, "0")}
+                GPU {zeroBased ? i : String(i + 1).padStart(2, "0")}
                 {!same && " · " + g.name}
               </b>
               <strong>{fmt(g.util)}</strong>
