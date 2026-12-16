@@ -184,12 +184,11 @@
       "verification-before-completion",
       "requesting-code-review"
     ],
-    "note": "Select modules; adapt mandatory workflow/approval defaults to agreed platform policy.",
+    "enabled": false,
     "revision": null,
     "digest": null,
-    "script_manifest": [],
     "compatibility_status": "UNQUALIFIED",
-    "enabled": false
+    "script_manifest": []
   },
   {
     "id": "vercel-agent-skills",
@@ -201,11 +200,11 @@
       "react-best-practices",
       "web-design-guidelines"
     ],
+    "enabled": false,
     "revision": null,
     "digest": null,
-    "script_manifest": [],
     "compatibility_status": "UNQUALIFIED",
-    "enabled": false
+    "script_manifest": []
   },
   {
     "id": "anthropic-skills",
@@ -218,12 +217,11 @@
       "webapp-testing",
       "mcp-builder"
     ],
-    "note": "Reference implementations need harness/tool compatibility review.",
+    "enabled": false,
     "revision": null,
     "digest": null,
-    "script_manifest": [],
     "compatibility_status": "UNQUALIFIED",
-    "enabled": false
+    "script_manifest": []
   },
   {
     "id": "supabase-agent-skills",
@@ -234,11 +232,11 @@
     "select": [
       "supabase-postgres-best-practices"
     ],
+    "enabled": false,
     "revision": null,
     "digest": null,
-    "script_manifest": [],
     "compatibility_status": "UNQUALIFIED",
-    "enabled": false
+    "script_manifest": []
   },
   {
     "id": "playwright-cli",
@@ -247,12 +245,11 @@
     "license": "Apache-2.0",
     "placement": "selected_runner",
     "select": [],
-    "note": "Primary browser interface candidate for coding. Requires browser access to the intended application.",
+    "enabled": false,
     "revision": null,
     "digest": null,
-    "script_manifest": [],
     "compatibility_status": "UNQUALIFIED",
-    "enabled": false
+    "script_manifest": []
   },
   {
     "id": "playwright-mcp",
@@ -261,12 +258,11 @@
     "license": "Apache-2.0",
     "placement": "selected_runner",
     "select": [],
-    "note": "Alternative when richer persistent browser interaction is useful.",
+    "enabled": false,
     "revision": null,
     "digest": null,
-    "script_manifest": [],
     "compatibility_status": "UNQUALIFIED",
-    "enabled": false
+    "script_manifest": []
   },
   {
     "id": "agent-browser",
@@ -275,12 +271,11 @@
     "license": "Apache-2.0",
     "placement": "selected_runner",
     "select": [],
-    "note": "Alternative browser interface; native Windows distribution documented.",
+    "enabled": false,
     "revision": null,
     "digest": null,
-    "script_manifest": [],
     "compatibility_status": "UNQUALIFIED",
-    "enabled": false
+    "script_manifest": []
   },
   {
     "id": "serena",
@@ -289,12 +284,11 @@
     "license": "Application GPL-3.0-or-later; SolidLSP MIT",
     "placement": "selected_runner",
     "select": [],
-    "note": "Language servers must use the target's actual repository and toolchain.",
+    "enabled": false,
     "revision": null,
     "digest": null,
-    "script_manifest": [],
     "compatibility_status": "UNQUALIFIED",
-    "enabled": false
+    "script_manifest": []
   },
   {
     "id": "context7",
@@ -303,12 +297,11 @@
     "license": "MCP package MIT; supporting backend private",
     "placement": "qml_with_external_documentation_service",
     "select": [],
-    "note": "Self-hosting its MCP package does not self-host the documentation backend.",
+    "enabled": false,
     "revision": null,
     "digest": null,
-    "script_manifest": [],
     "compatibility_status": "UNQUALIFIED",
-    "enabled": false
+    "script_manifest": []
   },
   {
     "id": "github-mcp",
@@ -317,12 +310,11 @@
     "license": "MIT",
     "placement": "qml_or_hosted_connector",
     "select": [],
-    "note": "Issues/PRs/CI; not the notebook working-tree interface.",
+    "enabled": false,
     "revision": null,
     "digest": null,
-    "script_manifest": [],
     "compatibility_status": "UNQUALIFIED",
-    "enabled": false
+    "script_manifest": []
   },
   {
     "id": "gsd-core",
@@ -331,12 +323,11 @@
     "license": "MIT",
     "placement": "qml_with_runner_adaptation",
     "select": [],
-    "note": "Alternative ownership decision; do not automatically overlay the selected coordinator.",
+    "enabled": false,
     "revision": null,
     "digest": null,
-    "script_manifest": [],
     "compatibility_status": "UNQUALIFIED",
-    "enabled": false
+    "script_manifest": []
   },
   {
     "id": "bmad",
@@ -345,11 +336,10 @@
     "license": "MIT",
     "placement": "qml_with_runner_adaptation",
     "select": [],
-    "note": "Current documentation is v7. Alternative workflow owner, not an extra autonomous master.",
+    "enabled": false,
     "revision": null,
     "digest": null,
-    "script_manifest": [],
     "compatibility_status": "UNQUALIFIED",
-    "enabled": false
+    "script_manifest": []
   }
 ]
