@@ -19,3 +19,13 @@
 ## Private deployment
 
 Build with Node 24 using `node node_modules/vite/bin/vite.js build web --config web/vite.portal.ts`. Run `node portal/test.mjs` against a disposable embedded PostgreSQL instance. Serve the compiled portal from /app/mv/dist alongside server.mjs and schema.sql. Keep /run/mv/config.json outside the repository. Use an isolated PostgreSQL database with a non-superuser owner, a host-local Unix socket, an exact origin and independent adminHash and proofHash values. Use the exported hash function for adminHash and SHA-256 of a random 32-byte activation token for proofHash. Restrict initial access to a private loopback tunnel. No public ingress or shared owner tokens. Do not distribute an installer without verifying its origin and digest.
+
+## ติดตั้งบน Windows
+
+เปิดหน้าดาวน์โหลด กดดาวน์โหลดรุ่นนี้และตรวจ SHA-256 ก่อนเปิด install.exe หรือใช้คำสั่ง PowerShell ที่มีการตรวจ SHA-256 ในตัว ไฟล์รุ่นนี้ยังไม่มีลายเซ็น Authenticode
+
+กรอกที่อยู่พอร์ทัล HTTPS ที่ได้รับจากทีม สำหรับผู้ดูแลที่เปิดอุโมงค์ SSH ส่วนตัวไว้แล้ว ใช้ http://127.0.0.1:18446 เท่านั้น จากนั้นวางคีย์ส่วนตัว กด Install แล้วตรวจการเชื่อมต่อ
+
+- T3 Code เปิดการตั้งค่าผู้ให้บริการ Local ACP คัดลอกตำแหน่งโปรแกรมจากตัวติดตั้ง ใส่อาร์กิวเมนต์ acp แล้วพิมพ์ /status
+- VS Code เลือกเพิ่ม MCP จากหน้าติดตั้ง เปิดรายการ MCP และเรียก team_status หรือ modelvoyage ในโปรเจกต์ที่เชื่อถือ
+- ใช้คำสั่ง install.exe --cli remove เพื่อล้างค่ากับคีย์บนเครื่อง และเพิกถอนคีย์ที่พอร์ทัลด้วย

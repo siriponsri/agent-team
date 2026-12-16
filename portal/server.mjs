@@ -57,7 +57,7 @@ export async function portal(
   const sha = binary && digest(binary);
   const release = binary
     ? {
-        version: "0.1.0",
+        version: "1.0.0",
         url: origin + "/install.exe",
         sha256: sha,
         cli: `$f=Join-Path $env:TEMP ([guid]::NewGuid().ToString()+'.exe'); Invoke-WebRequest '${origin}/install.exe' -OutFile $f; if ((Get-FileHash $f).Hash -ne '${sha}') {throw 'SHA256'}; & $f --cli`,

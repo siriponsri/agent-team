@@ -1143,7 +1143,11 @@ export default function Account({ me, refresh }: { me: any; refresh: () => void 
               <>
                 <p className="pa-paused-title">พักการเรียกผ่าน IDE ชั่วคราว</p>
                 <p className="pa-meter-note">
-                  ผู้ดูแลตั้งโควต้าเป็น 0 บัญชีนี้จึงเรียกผ่าน IDE ไม่ได้จนกว่าจะเปลี่ยนค่า
+                  ผู้ดูแลตั้งโควต้าเป็น 0
+                  <br />
+                  บัญชีนี้จึงเรียกผ่าน IDE ไม่ได้
+                  <br />
+                  จนกว่าจะเปลี่ยนค่า
                 </p>
               </>
             ) : (
@@ -1173,7 +1177,11 @@ export default function Account({ me, refresh }: { me: any; refresh: () => void 
                 </p>
               </>
             )}
-            <p className="pa-side-note">นับเฉพาะการเรียกผ่าน IDE ไม่รวมการเปิดหน้าแดชบอร์ด</p>
+            <p className="pa-side-note">
+              นับเฉพาะการเรียกผ่าน IDE
+              <br />
+              ไม่รวมการเปิดหน้าแดชบอร์ด
+            </p>
           </section>
 
           <section className="pa-block" aria-labelledby={`${baseId}-window-title`}>
@@ -1244,7 +1252,10 @@ export default function Account({ me, refresh }: { me: any; refresh: () => void 
                 <section className="pa-create" aria-labelledby={`${baseId}-create-title`}>
                   <div className="pa-create-head">
                     <h3 id={`${baseId}-create-title`}>สร้างคีย์ใหม่</h3>
-                    <p>ตั้งชื่อแยกตามเครื่องหรือโปรเจกต์ อายุคีย์เลือกได้ตั้งแต่ 1 ถึง 90 วัน</p>
+                    <p className="pa-create-lede">
+                      <span>ตั้งชื่อแยกตามเครื่องหรือโปรเจกต์</span>{" "}
+                      <span>เลือกอายุคีย์ได้ 1 ถึง 90 วัน</span>
+                    </p>
                   </div>
                   <form className="pa-create-form" onSubmit={handleCreateKey} noValidate>
                     <div className="pa-fieldgroup">
@@ -1514,7 +1525,8 @@ export default function Account({ me, refresh }: { me: any; refresh: () => void 
                     <h2>ผู้ใช้และการเข้าถึง</h2>
                     <p>
                       กำหนดสถานะ ช่วงเวลาที่เรียกผ่าน IDE และโควต้ารายวันของผู้ใช้แต่ละคน
-                      แถวของผู้ดูแลระบบจะแก้ไขจากหน้านี้ไม่ได้
+                      <br />
+                      แถวของผู้ดูแลระบบแก้ไขจากหน้านี้ไม่ได้
                     </p>
                   </div>
                   {usersLoaded ? (
@@ -1690,7 +1702,7 @@ export default function Account({ me, refresh }: { me: any; refresh: () => void 
                                         {statusInfo.label}
                                       </StatusMark>
                                     </td>
-                                    <td data-label="ช่วงเวลา">
+                                    <td data-label="ช่วงเวลา" className="pa-windowcell">
                                       {windowLabel(user.start, user.end)}
                                     </td>
                                     <td data-label="โควต้าวันนี้" className="pa-num">

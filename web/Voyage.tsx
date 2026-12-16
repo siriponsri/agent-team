@@ -113,7 +113,7 @@ function Meter({
   );
 }
 
-export default function Voyage({ en, admin, projection = false }: { en: boolean; admin: boolean; projection?: boolean }) {
+export default function Voyage({ en, admin, projection = false, overview }: { overview?: (v:{online:number;total:number;models:number;at:number}|null)=>React.ReactNode; en: boolean; admin: boolean; projection?: boolean }) {
   const t = (th: string, english: string) => (en ? english : th);
   const recent = useRemote(projection ? "" : "/jobs?limit=5", 10000);
   const source = useRemote("/voyage", 10000),
@@ -282,13 +282,17 @@ export default function Voyage({ en, admin, projection = false }: { en: boolean;
   }
   return (
     <section className="stack voyage" aria-label="ModelVoyage">
+      {overview?.(source.data && servers.some(h=>h.sample && online(h)) ? {
+      online: servers.filter(online).length, total: servers.length, models: rows.length,
+      at: Math.max(...servers.filter(h=>h.sample && online(h)).map(h=>Date.parse(h.lastSeen || "")))
+    } : null)}
       {projection ? <p>ModelVoyage / QML ดูสถานะเท่านั้น ข้อมูลการใช้หน่วยความจำไม่ได้ยืนยันว่ามีคำขออยู่</p> : <>
       <a href="#receipts">{t("ค้นหาผลทดสอบ", "Find test results")}</a>
       <Fleet en={en}/></>}
       <div className="spread">
         <div>
-          <h1>{t("ภาพรวมระบบ", "System overview")}</h1>
-          {source.data && (
+          {!overview && <h1>{t("ภาพรวมระบบ", "System overview")}</h1>}
+          {source.data && !overview && (
             <small>
               {t("ออนไลน์", "Online")} {servers.filter(online).length} /{" "}
               {servers.length}{" "}

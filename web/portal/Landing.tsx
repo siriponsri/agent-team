@@ -1,3 +1,4 @@
+import { CodeScene } from "./Motion.tsx";
 import React, { useEffect, useId, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -89,6 +90,8 @@ const STATION_POINTS = [
 /* One continuous channel: goal, plan, workspace, edit, check, receipt, then the change in the repository. */
 const ROUTE =
   "M86 128 H244 Q254 128 254 138 V228 Q254 238 264 238 H414 Q424 238 424 248 V354 Q424 364 414 364 H224 Q214 364 214 374 V476 Q214 486 224 486 H494";
+/* Where each station sits along ROUTE (0 to 1), followed by the repository endpoint. */
+const STATION_FRACTIONS = [0, 0.15, 0.241, 0.384, 0.489, 0.666, 1];
 
 function BrandMark() {
   return (
@@ -131,12 +134,16 @@ function PassagePlate({
   const descId = `mvl-plate-desc-${uid}`;
   const atlas = mode === "atlas";
   const reached = (i: number) => !atlas || i <= active;
-  const a11y = atlas
-    ? { "aria-hidden": true as const }
-    : { role: "img" as const, "aria-labelledby": `${titleId} ${descId}` };
 
   return (
-    <svg className="mvl-plate" data-mode={mode} viewBox="0 0 560 720" {...a11y}>
+    <svg
+      className="mvl-plate"
+      data-mode={mode}
+      viewBox="0 0 560 720"
+      role={atlas ? undefined : "img"}
+      aria-hidden={atlas ? true : undefined}
+      aria-labelledby={atlas ? undefined : `${titleId} ${descId}`}
+    >
       <title id={titleId}>แผนภาพเส้นทางงานจากโจทย์ถึงรีโป</title>
       <desc id={descId}>
         แผนภาพเส้นทางตั้งแต่โจทย์ของทีม ผ่านแผนงาน พื้นที่ทำงาน การลงมือแก้ และการตรวจสอบ
@@ -209,8 +216,8 @@ function PassagePlate({
           <path className="mvl-loop-head" d="M437 238 L447 232.5 V243.5 Z" />
           <text
             className="mvl-t-loop"
-            transform="rotate(-90 493 301)"
-            x="493"
+            transform="rotate(-90 496 301)"
+            x="496"
             y="301"
             textAnchor="middle"
           >
@@ -323,7 +330,7 @@ function PassagePlate({
           />
           <circle cx="58" cy="622" r="2.4" fill="var(--mvl-ink)" />
           <text className="mvl-t-soft" x="88" y="627">
-            ขั้นตอนในระบบงาน
+            จุดที่ต้องดูในแดชบอร์ด
           </text>
         </g>
       </g>
@@ -474,7 +481,6 @@ export default function Landing({ onLogin, release }: LandingProps) {
   const cli = rel ? clean(rel.cli) : "";
   const href = rel ? safeDownloadUrl(rel.url) : "";
   const canDownload = ready && !!version && !!sha && !!href;
-  const plateStamp = version ? `รุ่น ${shortVersion(version)}` : undefined;
 
   const [active, setActive] = useState(STEPS.length - 1);
   const [still, setStill] = useState(true);
@@ -502,13 +508,33 @@ export default function Landing({ onLogin, release }: LandingProps) {
         return;
       }
       const rect = el.getBoundingClientRect();
-      const distance = el.offsetHeight - window.innerHeight;
-      const progress =
-        distance > 0 ? Math.min(1, Math.max(0, -rect.top / distance)) : 1;
-      el.style.setProperty("--mvl-p", progress.toFixed(4));
-      setActive(
-        Math.min(STEPS.length - 1, Math.floor(progress * STEPS.length)),
+      const vh = window.innerHeight;
+      const distance = el.offsetHeight - vh;
+      const scrolled =
+        distance > 0 ? Math.min(Math.max(-rect.top, 0), distance) : 0;
+      // A step becomes current when its row reaches the reading line at half the viewport.
+      const line = vh * 0.5;
+      const items = el.querySelectorAll<HTMLElement>(".mvl-step");
+      const starts: number[] = [];
+      items.forEach((item) =>
+        starts.push(item.getBoundingClientRect().top - rect.top - line),
       );
+      let index = 0;
+      for (let i = 0; i < starts.length; i++)
+        if (scrolled >= starts[i]) index = i;
+      index = Math.min(STEPS.length - 1, Math.max(0, index));
+      const from = starts[index] ?? 0;
+      const until = index + 1 < starts.length ? starts[index + 1] : distance;
+      const local =
+        until > from
+          ? Math.min(1, Math.max(0, (scrolled - from) / (until - from)))
+          : 1;
+      const a = STATION_FRACTIONS[index] ?? 0;
+      const b =
+        STATION_FRACTIONS[Math.min(index + 1, STATION_FRACTIONS.length - 1)] ??
+        1;
+      el.style.setProperty("--mvl-p", (a + (b - a) * local).toFixed(4));
+      setActive(index);
     };
     const request = () => {
       if (!frame) frame = window.requestAnimationFrame(apply);
@@ -563,20 +589,20 @@ export default function Landing({ onLogin, release }: LandingProps) {
 
       <main className="mvl-main" id="mvl-start">
         <section className="mvl-hero" aria-labelledby="mvl-hero-h">
+          <CodeScene />
           <div className="mvl-wrap mvl-hero-grid">
             <div className="mvl-hero-copy">
               <p className="mvl-kicker">
                 <span className="mvl-kicker-rule" aria-hidden="true" />
-                แดชบอร์ดงานของ Agent Team
+                AGENT TEAM / DEVELOPER HUB
               </p>
               <h1 className="mvl-h1" id="mvl-hero-h">
-                <span className="mvl-h1-line">จากโจทย์หนึ่งประโยค</span>
-                <span className="mvl-h1-line">ถึงการเปลี่ยนแปลง</span>
-                <span className="mvl-h1-line">ที่ตรวจย้อนหลังได้</span>
+                <span className="mvl-h1-line">สั่งงานจาก IDE</span>
+                <span className="mvl-h1-line">ดูผลใน ModelVoyage</span>
               </h1>
               <p className="mvl-hero-lede">
-                เชื่อม T3 Code หรือ VS Code กับ Agent Team ดูสถานะเครื่องและโมเดล
-                พร้อมจัดการคีย์ IDE ของคุณ
+                เชื่อม T3 Code และ VS Code กับ Agent Team ดูสถานะเครื่องและโมเดล
+                พร้อมจัดการคีย์ IDE ของคุณในหน้าจอเดียว
               </p>
               <div className="mvl-actions">
                 <button
@@ -597,9 +623,6 @@ export default function Landing({ onLogin, release }: LandingProps) {
                 <span>งานที่ไม่มีผลทดสอบจะแสดงว่ายังไม่ยืนยัน</span>
               </p>
             </div>
-            <figure className="mvl-hero-art">
-              <PassagePlate mode="hero" stamp={plateStamp} />
-            </figure>
           </div>
         </section>
 
@@ -618,7 +641,8 @@ export default function Landing({ onLogin, release }: LandingProps) {
               </p>
               <h2 id="mvl-passage-h">จากโจทย์ถึงรีโปในหกช่วง</h2>
               <p className="mvl-passage-lead">
-                ดูขั้นตอนของงานเมื่อเปิดสิทธิ์โครงการและเชื่อม Local Runner แล้ว
+                เลื่อนอ่านทีละช่วงเพื่อดูว่าเกิดอะไรขึ้นที่ไหน และเปิดดูผลได้จากแท็บใดใน
+                ModelVoyage
               </p>
             </header>
 
@@ -647,7 +671,7 @@ export default function Landing({ onLogin, release }: LandingProps) {
                       <h3>{step.title}</h3>
                       <p>{step.body}</p>
                       <p className="mvl-step-meta">
-                        <span>ขั้นตอนของงาน</span>
+                        <span>ดูในแดชบอร์ด</span>
                         {step.where}
                       </p>
                     </div>
@@ -671,16 +695,17 @@ export default function Landing({ onLogin, release }: LandingProps) {
               </p>
               <h2 id="mvl-clients-h">ทำงานจากไคลเอนต์ที่คุณใช้อยู่</h2>
               <p className="mvl-sec-lead">
-                เลือก T3 Code หรือ VS Code เพื่อเชื่อมกับ Agent Team บนเครื่องของคุณ
+                รองรับ T3 Code และ VS Code ติดตั้งตัวเชื่อมบน Windows
+                แล้วเปิดโปรเจกต์ที่ได้รับสิทธิ์เพื่อดูสถานะเครื่องและโมเดลจาก IDE ของคุณ
               </p>
             </header>
 
             <p className="mvl-clients-note">
               <Terminal size={17} aria-hidden="true" />
               <span>
-                ติดตั้งตัวเชื่อมบน Windows ก่อนเปิด IDE คีย์ส่วนตัวใช้ดูสถานะเท่านั้น
-                การแก้โค้ดต้องได้รับสิทธิ์ของโปรเจกต์
-                ตรวจการเชื่อมต่อด้วยคำสั่งดูสถานะก่อนส่งงานจริง
+                ติดตั้งตัวเชื่อมจากหัวข้อดาวน์โหลดให้เสร็จก่อนเปิด IDE
+                คีย์ส่วนตัวจากพอร์ทัลอ่านสถานะได้เท่านั้น
+                การสั่งงานกับคลังโค้ดต้องมีสิทธิ์แยกสำหรับโปรเจกต์และ Local Runner
               </span>
             </p>
 
@@ -694,17 +719,17 @@ export default function Landing({ onLogin, release }: LandingProps) {
                   <span className="mvl-client-kind">Local ACP provider</span>
                 </header>
                 <p className="mvl-client-desc">
-                  เพิ่ม Agent Team เป็น Local ACP provider ใน T3 Code โดยใช้ค่า
-                  command และ args ที่ได้จากโปรไฟล์ t3
+                  เปิดโปรเจกต์ที่ได้รับสิทธิ์ใน T3 Code แล้วเรียกเครื่องมือ Agent Team
+                  เพื่อดูรายการงานเดิมและสถานะของเครื่อง
                 </p>
                 <ol className="mvl-client-steps">
-                  <li>รันคำสั่งด้านล่างในโฟลเดอร์ซอร์สที่ติดตั้ง</li>
-                  <li>
-                    ใน T3 Code ไปที่ Settings, Providers, Add provider, Show more
-                    แล้วเลือก Local ACP command
-                  </li>
-                  <li>ใส่ executable และอาร์กิวเมนต์แยกช่องตามผลลัพธ์จากคำสั่ง</li>
+                  <li>ติดตั้งตัวเชื่อมรุ่นล่าสุดจากหัวข้อดาวน์โหลด</li>
+                  <li>เปิด T3 Code และโปรเจกต์ที่ได้รับสิทธิ์</li>
+                  <li>เรียกเครื่องมือ Agent Team ในเซสชันเพื่อดูรายการงานเดิม</li>
                 </ol>
+                <p className="mvl-client-aside">
+                  หากเปิดโปรเจกต์แล้วเห็นงานเป็นศูนย์ แปลว่าได้รับคำตอบแล้วและไม่มีงานในหน้านั้น
+                </p>
               </article>
 
               <article
@@ -714,20 +739,44 @@ export default function Landing({ onLogin, release }: LandingProps) {
                 <header className="mvl-client-head">
                   <h3 id="mvl-client-vscode">VS Code</h3>
                   <span className="mvl-client-kind">
-                    User MCP configuration
+                    ส่วนขยาย Agent Team Status
                   </span>
                 </header>
                 <p className="mvl-client-desc">
-                  รวมรายการ agentTeam จากโปรไฟล์ vscode ไว้ในหมวด servers ผ่านคำสั่ง
-                  MCP: Open User Configuration แล้วรีสตาร์ตโฮสต์ของเครื่องมือ
+                  เปิด Command Palette แล้วเลือกคำสั่งตรวจการเชื่อมต่อ
+                  เมื่อมีส่วนขยายและโปรไฟล์ MCP ที่ผู้ดูแลตั้งไว้แล้ว หากยังยืนยันไม่ได้
+                  ให้ตรวจการติดตั้งตัวเชื่อมอีกครั้ง
                 </p>
+                <CommandSnippet
+                  command="Agent Team: ตรวจการเชื่อมต่อ"
+                  label="คำสั่งตรวจการเชื่อมต่อใน VS Code"
+                />
               </article>
             </div>
 
-            <p className="mvl-clients-foot">
-              ไฟล์โปรไฟล์เป็นเพียงส่วน JSON สำหรับตั้งค่าไคลเอนต์ ไม่มีโทเค็นของระบบรวมอยู่ด้วย
-              เก็บโทเค็นของบริดจ์ไว้ในไฟล์ส่วนตัวของผู้ติดตั้ง
-            </p>
+            <details className="mvl-source">
+              <summary>คำสั่งโปรไฟล์สำหรับผู้ติดตั้งจากซอร์ส</summary>
+              <div className="mvl-source-body">
+                <p>
+                  หลังติดตั้งบริดจ์ด้วย <code>node clients/install.ts install</code>{" "}
+                  แล้ว สร้างโปรไฟล์ของแต่ละไคลเอนต์ได้จากคำสั่งต่อไปนี้
+                  คำสั่งทั้งหมดรันจากโฟลเดอร์ซอร์สที่ติดตั้งด้วย Node 24
+                  บนเครื่องเดียวกับที่เปิดไคลเอนต์
+                </p>
+                <CommandSnippet
+                  command="node clients/install.ts profile t3"
+                  label="คำสั่งโปรไฟล์ T3 Code"
+                />
+                <CommandSnippet
+                  command="node clients/install.ts profile vscode"
+                  label="คำสั่งโปรไฟล์ VS Code"
+                />
+                <p className="mvl-source-foot">
+                  ไฟล์โปรไฟล์เป็นเพียงส่วน JSON สำหรับตั้งค่าไคลเอนต์
+                  ไม่มีโทเค็นของระบบรวมอยู่ด้วย เก็บโทเค็นของบริดจ์ไว้ในไฟล์ส่วนตัวของผู้ติดตั้ง
+                </p>
+              </div>
+            </details>
           </div>
         </section>
 
@@ -742,17 +791,19 @@ export default function Landing({ onLogin, release }: LandingProps) {
                 <span className="mvl-kicker-rule" aria-hidden="true" />
                 ดาวน์โหลด
               </p>
-              <h2 id="mvl-download-h">ชุดติดตั้งและคำสั่ง CLI</h2>
+              <h2 id="mvl-download-h">ตัวเชื่อมและคำสั่ง CLI</h2>
               <p className="mvl-sec-lead">
-                ดาวน์โหลดชุดติดตั้งรุ่นล่าสุด ตรวจค่า SHA-256 และคัดลอกคำสั่ง CLI
-                ไปใช้งานต่อได้จากหน้านี้
+                ดาวน์โหลดตัวเชื่อมสำหรับ Windows ตรวจค่า SHA-256 และคัดลอกคำสั่ง CLI
+                ไปรันใน PowerShell ได้จากหน้านี้
               </p>
             </header>
 
             <div className="mvl-manifest">
               <div className="mvl-manifest-head">
                 <div className="mvl-manifest-title-group">
-                  <p className="mvl-manifest-label">ชุดติดตั้ง ModelVoyage</p>
+                  <p className="mvl-manifest-label">
+                    ตัวเชื่อม ModelVoyage สำหรับ Windows
+                  </p>
                   <p className="mvl-manifest-title">
                     {canDownload
                       ? `รุ่น ${shortVersion(version)}`
@@ -768,7 +819,7 @@ export default function Landing({ onLogin, release }: LandingProps) {
                       rel="noopener noreferrer"
                     >
                       <Download size={18} aria-hidden="true" />
-                      ดาวน์โหลดรุ่นนี้
+                      ดาวน์โหลดตัวเชื่อม
                     </a>
                   ) : (
                     <button
@@ -777,7 +828,7 @@ export default function Landing({ onLogin, release }: LandingProps) {
                       disabled
                     >
                       <Download size={18} aria-hidden="true" />
-                      ดาวน์โหลดรุ่นนี้
+                      ดาวน์โหลดตัวเชื่อม
                     </button>
                   )}
                   <button
@@ -852,12 +903,12 @@ export default function Landing({ onLogin, release }: LandingProps) {
                     <div>
                       <span className="mvl-verify-label">PowerShell</span>
                       <code className="mvl-code">
-                        Get-FileHash .\ชื่อไฟล์ -Algorithm SHA256
+                        Get-FileHash .\install.exe -Algorithm SHA256
                       </code>
                     </div>
                     <div>
                       <span className="mvl-verify-label">Linux และ macOS</span>
-                      <code className="mvl-code">sha256sum ชื่อไฟล์</code>
+                      <code className="mvl-code">sha256sum install.exe</code>
                     </div>
                   </div>
                 </div>
@@ -869,8 +920,11 @@ export default function Landing({ onLogin, release }: LandingProps) {
         <section className="mvl-close" aria-labelledby="mvl-close-h">
           <div className="mvl-wrap mvl-close-in">
             <div>
-              <h2 id="mvl-close-h">ติดตามระบบของทีม</h2>
-              <p>เข้าสู่ระบบเพื่อดูสถานะเครื่องและโมเดล จัดการบัญชี และสร้างคีย์สำหรับ IDE</p>
+              <h2 id="mvl-close-h">เริ่มจากบัญชีของคุณ</h2>
+              <p>
+                เข้าสู่ระบบเพื่อเปิดภาพรวม สร้างคีย์สำหรับ IDE
+                และตรวจดูสถานะเครื่องกับโมเดลได้ในที่เดียว
+              </p>
             </div>
             <button
               type="button"

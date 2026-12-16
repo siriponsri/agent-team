@@ -1,3 +1,4 @@
+import { DashboardHeader } from "./Motion.tsx";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "../theme.css";
@@ -113,7 +114,14 @@ function Portal() {
         )}
       </nav>
       {route === "dashboard" ? (
-        <Voyage en={false} admin={false} projection />
+        <>
+          <Voyage
+            en={false}
+            admin={false}
+            overview={(v) => <DashboardHeader data={v} />}
+            projection
+          />
+        </>
       ) : route === "account" ? (
         <Account me={me} refresh={refresh} />
       ) : (
@@ -195,3 +203,5 @@ function Portal() {
   );
 }
 createRoot(document.getElementById("root")!).render(<Portal />);
+
+import "./motion.css";

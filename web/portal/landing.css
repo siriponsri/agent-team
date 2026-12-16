@@ -148,6 +148,7 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  min-height: 44px;
   color: var(--mvl-ink);
   font-family: var(--mvl-font-display);
   font-size: 22px;
@@ -293,7 +294,7 @@
 }
 
 .mvl .mvl-bar-login {
-  min-height: 42px;
+  min-height: 44px;
   padding-inline: 15px;
   font-size: 0.9rem;
 }
@@ -380,6 +381,15 @@
 .mvl .mvl-hero-fact svg {
   margin-top: 3px;
   color: var(--mvl-accent);
+}
+
+/* When the portal's motion hero (motion.css + Motion.tsx) carries the first screen, keep its dark ground readable. */
+.mvl .mvl-hero:has(.mv-code-scene) .mvl-hero-fact {
+  border-top-color: #2b4865;
+}
+
+.mvl .mvl-hero:has(.mv-code-scene) .mvl-hero-fact svg {
+  color: #76eee1;
 }
 
 .mvl .mvl-hero-art {
@@ -790,6 +800,92 @@
   line-height: 1.75;
 }
 
+.mvl .mvl-client-aside {
+  max-width: 46em;
+  margin-top: 16px;
+  padding-top: 14px;
+  color: var(--mvl-sub);
+  border-top: 1px solid var(--mvl-rule);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.mvl .mvl-source {
+  margin-top: 22px;
+  border-top: 1px solid var(--mvl-rule-strong);
+  border-bottom: 1px solid var(--mvl-rule);
+}
+
+.mvl .mvl-source summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 0;
+  color: var(--mvl-accent-strong);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  list-style: none;
+}
+
+.mvl .mvl-source summary::-webkit-details-marker {
+  display: none;
+}
+
+.mvl .mvl-source summary::before {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  color: var(--mvl-accent-strong);
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-family: var(--mvl-font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.mvl .mvl-source[open] summary::before {
+  content: "−";
+}
+
+.mvl .mvl-source-body {
+  max-width: 720px;
+  padding: 2px 0 22px;
+}
+
+.mvl .mvl-source-body > p {
+  margin-bottom: 10px;
+  color: var(--mvl-sub);
+  font-size: 0.94rem;
+  line-height: 1.8;
+}
+
+.mvl .mvl-source-body > p code {
+  padding: 1px 6px;
+  color: var(--mvl-ink);
+  background: var(--mvl-soft);
+  border-radius: 2px;
+  font-family: var(--mvl-font-mono);
+  font-size: 0.86em;
+  overflow-wrap: break-word;
+}
+
+.mvl .mvl-source-body .mvl-snippet {
+  margin-top: 10px;
+}
+
+.mvl .mvl-source-body .mvl-source-foot {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--mvl-rule);
+  font-size: 0.88rem;
+}
+
 /* Copy controls */
 
 .mvl .mvl-copy {
@@ -1101,6 +1197,11 @@
   overflow-wrap: anywhere;
 }
 
+.mvl .mvl-ledger-value .mvl-code {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
 .mvl .mvl-hash {
   flex: 1 1 280px;
   min-width: 0;
@@ -1334,7 +1435,7 @@
   }
 
   .mvl .mvl-h1 {
-    font-size: clamp(1.42rem, 6.9vw, 2.6rem);
+    font-size: clamp(1.5rem, 8.2vw, 2.9rem);
   }
 
   .mvl .mvl-step {
@@ -1505,16 +1606,31 @@
   }
 
   .mvl .mvl-steps {
-    padding-bottom: 12vh;
+    padding-bottom: 25vh;
   }
 
   .mvl .mvl-step {
-    min-height: 45vh;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: start;
+    min-height: 46vh;
     padding-block: 24px;
   }
 
   .mvl .mvl-step:last-child {
     border-bottom: 0;
+  }
+
+  .mvl .mvl-step-no {
+    position: sticky;
+    top: calc(50vh + 5px);
+    align-self: start;
+    padding-top: 0;
+  }
+
+  .mvl .mvl-step-body {
+    position: sticky;
+    top: 50vh;
+    align-self: start;
   }
 }
 

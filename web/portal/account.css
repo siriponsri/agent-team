@@ -57,6 +57,21 @@
   text-wrap: pretty;
 }
 
+.pa .pa-lede,
+.pa .pa-meter-note,
+.pa .pa-paused-title,
+.pa .pa-side-note,
+.pa .pa-window-value,
+.pa .pa-panel-head > div > p,
+.pa .pa-subhead p,
+.pa .pa-create-head p,
+.pa .pa-edit-intro,
+.pa .pa-reveal-note,
+.pa .pa-empty p,
+.pa .pa-confirm-text > span {
+  text-wrap: balance;
+}
+
 .pa h1,
 .pa h2,
 .pa h3,
@@ -853,7 +868,7 @@
   gap: 8px;
 }
 
-.pa .pa-days-input {
+.pa input.pa-days-input {
   flex: none;
   width: 76px;
   padding-inline: 8px 4px;
@@ -1331,7 +1346,8 @@
   white-space: normal;
 }
 
-.pa-actioncell {
+.pa-actioncell,
+.pa-windowcell {
   white-space: nowrap;
 }
 
@@ -1750,6 +1766,11 @@
 
   .pa .pa-create-submit {
     width: 100%;
+  }
+
+  .pa-create-lede {
+    display: grid;
+    gap: 2px;
   }
 
   .pa-panel-head .pa-panel-count {
