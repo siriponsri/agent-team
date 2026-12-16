@@ -4,6 +4,7 @@
   "maxPsi": null,
   "ingress": { "exclusive": false, "service": null, "unit": null, "instance": null },
   "probe": {
+    "allowVerifiedIdle": false,
     "url": null,
     "tokenFile": null,
     "windowMs": 300000,

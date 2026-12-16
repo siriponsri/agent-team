@@ -15,3 +15,16 @@ test("cannot dilute floor",()=>{
 });
 test("reject external URL before reading credential",async()=>await assert.rejects(fetchDr({...c,url:"https://example.invalid/dr-qa/metrics",tokenFile:"absent"}),/DR private URL/));
 
+
+const idle={...x,verifiedIdle:true,requests:0,successfulSamples:0,p95:null,errorRatePct:null};
+const allowed={...c,allowVerifiedIdle:true};
+test("idle requires opt in",()=>assert.throws(()=>validateDr(idle,c,500000)));
+test("idle no latency",()=>{
+ const y=validateDr(idle,allowed,500000);
+ assert.equal(y.status,"verified-idle");assert.equal(y.p95,null);
+});
+for(const [k,v] of Object.entries({requests:1,successfulSamples:1,p95:0,queued:1,ready:1,running:1,unresolved:1,
+ errors:1,oom:1,drain:true,complete:false,healthy:false,at:489999,uuid:"bad",windowMs:1000}))
+ test("idle blocks "+k,()=>assert.throws(()=>validateDr({...idle,[k]:v},allowed,500000)));
+for(const k of Object.keys(idle)) test("idle missing "+k,()=>assert.throws(()=>validateDr({...idle,[k]:undefined},allowed,500000)));
+test("idle option keeps busy minimum",()=>assert.throws(()=>validateDr({...x,requests:19,successfulSamples:19},allowed,500000)));

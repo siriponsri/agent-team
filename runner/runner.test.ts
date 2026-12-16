@@ -558,9 +558,20 @@ test('SC07 managed script forks, writes, cancels and reconciles without replay',
       tools: ['script.run'],
     }),
   )
+  // Wait for the actual child PID, including slow Windows process startup.
   const result = f.submit(op)
-  for (let i = 0; i < 150 && !fs.existsSync(join(f.root, 'mark')); i++)
-    await wait(30)
+  const marker = join(f.root, 'mark')
+  const deadline = performance.now() + 16000
+  while (performance.now() < deadline) {
+    if (fs.existsSync(marker) && /^[1-9][0-9]*$/.test(fs.readFileSync(marker, 'utf8'))) break
+    const finished = await Promise.race([result.then(() => true), wait(50, false)])
+    if (finished) break
+  }
+  if (!fs.existsSync(marker) || !/^[1-9][0-9]*$/.test(fs.readFileSync(marker, 'utf8'))) {
+    f.runner.withdraw(op)
+    const receipt = await result
+    assert.fail('No child PID before cancellation: ' + receipt.state + ' ' + receipt.error)
+  }
   const pid = read(f.root, 'mark').content!
   f.runner.withdraw(op)
   assert.equal((await result).state, 'outcome_unknown')
@@ -593,7 +604,7 @@ test('SC07 managed script forks, writes, cancels and reconciles without replay',
   const timed = await f.run(
     'script.run',
     { manifest, script },
-    { timeout_seconds: 2 },
+    { timeout_seconds: process.platform === 'win32' ? 12 : 2 },
   )
   assert.equal(timed.state, 'outcome_unknown')
   assert.ok(fs.existsSync(join(f.root, 'mark')))
@@ -602,6 +613,50 @@ test('SC07 managed script forks, writes, cancels and reconciles without replay',
     'writer_busy',
   )
 })
+test('SC07 short timeout retains writer lock even during cold start', async (t) => {
+  const f = fixture(t),
+    { digest: sign } = await import('../catalog/schema.ts')
+  const content =
+    "import {spawn} from 'node:child_process';import fs from 'node:fs';const c=spawn(process.execPath,['-e','setInterval(()=>{},1000)']);fs.appendFileSync('mark',String(c.pid));setInterval(()=>{},1000)"
+  const script = { path: 'fixture.mjs', sha256: hash(content), content }
+  const manifest = {
+    id: 'fixture',
+    kind: 'script',
+    runtime: 'node24',
+    placement: 'runner',
+    network: 'none',
+    os: [process.platform],
+    notice: 'test',
+    license: 'private',
+    revision: 'test',
+    artifacts: ['txt'],
+    script_manifest: [script],
+  }
+  fs.mkdirSync(join(f.home, 'cache'))
+  const op = f.op('script.run', { manifest, script }, { timeout_seconds: 2 })
+  fs.writeFileSync(
+    join(
+      f.home,
+      'cache',
+      'fixture-' + op.catalog_digest.slice(7) + '.grant.json',
+    ),
+    JSON.stringify({
+      catalog_digest: op.catalog_digest,
+      manifest_digest: sign(manifest),
+      enabled: true,
+      tools: ['script.run'],
+    }),
+  )
+  const timed = await f.submit(op)
+  assert.equal(timed.state, 'outcome_unknown')
+  const mark = join(f.root, 'mark')
+  const before = fs.existsSync(mark) ? fs.readFileSync(mark, 'utf8') : null
+  f.restart()
+  assert.equal((await f.submit(op)).state, 'outcome_unknown')
+  assert.equal(fs.existsSync(mark) ? fs.readFileSync(mark, 'utf8') : null, before)
+  assert.equal((await f.run('workspace.apply_patch', { changes: [] })).error, 'writer_busy')
+})
+
 test(
   'SC10 persisted API form, validation and captured failed assertion',
   { skip: !chromium },

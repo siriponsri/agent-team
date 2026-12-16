@@ -212,11 +212,37 @@ def inventory(services):
         gpu[uid]['owners'][known.get(int(pid),'unknown-'+pid)]=int(used)
     ram=int(re.search(r'MemAvailable:\s+(\d+)',Path('/proc/meminfo').read_text())[1])//1024
     return gpu,ram
-def admit(s,c,qa,gpu,ram,now,probe=False):
+def idle_devices(s,info):
+    host=info['HostConfig']
+    req=host['DeviceRequests']
+    devices=[d['uuid'] for d in s['model']['devices']]
+    require(len(devices)==1 and len(req)==1 and req[0]['Count']==0 and
+            req[0]['DeviceIDs']==devices and req[0]['Capabilities']==[['gpu']],'GPU assignment')
+    require(host['Privileged'] is False and not host['Devices'] and not host['DeviceCgroupRules'],'device isolation')
+    require([e for e in info['Config']['Env'] if e.startswith('NVIDIA_VISIBLE_DEVICES=')]==
+            ['NVIDIA_VISIBLE_DEVICES='+devices[0]],'visible GPU')
+    require(all(m['Destination']!='/dev' and not m['Destination'].startswith('/dev/') for m in info['Mounts']),'device mount')
+
+def idle_evidence(qa):
+    counts=('samples','requests','successfulSamples','errors','oom','queued','ready','running','unresolved')
+    return (qa.get('status')=='verified-idle' and qa.get('verifiedIdle') is True and qa.get('complete') is True
+        and qa.get('healthy') is True and qa.get('drain') is False
+        and qa.get('p95',False) is None and qa.get('errorRatePct',False) is None
+        and all(type(qa.get(k)) is int and qa[k]==0 for k in counts))
+
+def admit(s,c,qa,gpu,ram,now,probe=False,*,verified_idle=False):
     require(s['mode']=='adopted' and ('probe' if probe else 'infer') in s['grants'],'permission')
     q=c['qa']
-    require(all(type(qa[x]) in (int,float) and math.isfinite(qa[x]) and qa[x]>=0 for x in ['at','samples','p95','errors','oom','queue','active']),'invalid telemetry')
-    require(0<=now-qa['at']<=q['ageMs'] and qa['source']==q['source'] and qa['samples']>=q['samples'] and qa['drain'] is False and qa['errors']==qa['oom']==0 and 0<qa['p95']<=min(q['maxP95'],q['baseline']*(1+q['degradationPct']/100)),'QA')
+    require(all(type(qa[x]) in (int,float) and math.isfinite(qa[x]) and qa[x]>=0 for x in ['at','samples','errors','oom','queue','active']),'invalid telemetry')
+    require(0<=now-qa['at']<=q['ageMs'] and qa['source']==q['source'] and qa['drain'] is False and qa['errors']==qa['oom']==0,'QA')
+    if verified_idle:
+        require(idle_evidence(qa),'idle proof')
+        dr=qa['scope']['uuid']
+        require(dr in gpu and not gpu[dr]['owners'] and gpu[dr]['free']>=11264,'DR device busy')
+        require(all(d['uuid']!=dr for d in s['model']['devices']),'DR overlap')
+        require({u for u,g in gpu.items() if s['id'] in g['owners']}=={d['uuid'] for d in s['model']['devices']},'device drift')
+    else:
+        require(qa['samples']>=q['samples'] and type(qa['p95']) in (float,int) and 0<qa['p95']<=min(q['maxP95'],q['baseline']*(1+q['degradationPct']/100)),'QA latency')
     require(qa['queue']==0 and qa['active']==0,'busy')
     m=s['model']
     require(ram>=q['ramReserve']+m['ramHeadroom'],'RAM')
@@ -240,12 +266,16 @@ def dr_policy():
 
 def verify_projection(signal,policy,now):
     require(signal['policyDigest']==policy['policyDigest'],'DR policy changed')
-    require(type(policy['maxQAms']) in (int,float) and math.isfinite(policy['maxQAms']) and 0<signal['p95']<=policy['maxQAms'],'DR policy latency')
+    idle=signal.get('status')=='verified-idle'
+    if idle:
+        require(type(policy['minSamples']) is int and policy['minSamples']>=20,'sample policy')
+        require(policy.get('allowVerifiedIdle') is True and idle_evidence(signal),'idle disabled or incomplete')
+    require(type(policy['maxQAms']) in (int,float) and math.isfinite(policy['maxQAms']) and policy['maxQAms']>0 and (idle or 0<signal['p95']<=policy['maxQAms']),'DR policy latency')
     scope=policy['scope']
     require(signal['scope']==scope and all(type(scope[k]) is str and scope[k].strip()
         for k in ('source','kind','model','build','revision','uuid')),'DR identity')
     require(type(signal['at']) is int and 0<=now-signal['at']<=min(10000,policy['maxAgeMs']),'DR expiry')
-    require(type(signal['samples']) is int and signal['samples']>=max(20,policy['minSamples'])
+    require(type(signal['samples']) is int and (idle or signal['samples']>=max(20,policy['minSamples']))
         and policy['windowMs']==300000,'DR coverage')
 
 def host_pressure(limit,pressure):
@@ -276,7 +306,7 @@ def check(s,c,probe=False):
     require([args[i+1] for i,a in enumerate(args[:-1]) if a in (b'-np',b'--parallel')]==[b'1'],'single slot required')
     now=clock()
     require(0<=now-started<=min(10000,c['qa']['ageMs']),'host inventory stale')
-    require(signal.get('schema')=='dr-qa/v1' and signal.get('status')=='healthy' and signal.get('windowMs')==300000 and signal['samples']>=20,'DR contract')
+    require(signal.get('schema')=='dr-qa/v1' and signal.get('status') in ('healthy','verified-idle') and signal.get('windowMs')==300000,'DR contract')
     scope=signal['scope']
     require(scope['source']==c['qa']['source'] and scope['uuid'] in gpu,'DR scope')
     require(all(d['reserve']>0 and d['peak']>0 for d in s['model']['devices']) and c['qa']['ramReserve']>0,'unconfigured reserves')
@@ -285,8 +315,13 @@ def check(s,c,probe=False):
     require(dr_policy()==policy,'DR policy drift')
     now=clock()
     require(0<=now-started<=min(10000,c['qa']['ageMs']),'host inventory expired')
+    if signal.get('status')=='verified-idle':
+        require(s['unit'].startswith('docker:'),'verified idle requires isolated container')
+        idle_devices(s,docker_info(s,ident[0]))
+        now=clock()
+        require(0<=now-started<=min(10000,c['qa']['ageMs']),'device check expired')
     verify_projection(signal,policy,now)
-    return dict(admit(s,c,signal,gpu,ram,now,probe),psi=psi,policyDigest=policy['policyDigest'])
+    return dict(admit(s,c,signal,gpu,ram,now,probe,verified_idle=signal["status"]=="verified-idle"),psi=psi,policyDigest=policy['policyDigest'])
 def challenge(s,c):
     require(s['mode']=='adopted' and 'probe' in s['grants'],'probe denied')
     ident=artifact(s,True)
@@ -312,6 +347,8 @@ def challenge(s,c):
     return result
 def confirm_dispatch(s,c,facts,probe=False):
     latest=check(s,c,probe)
+    if 'qa' in facts:
+        require((latest['qa'] is None)==(facts['qa'] is None),'DR state changed')
     require(latest['policyDigest']==facts['policyDigest'] and not (DB/'drain').exists(),'dispatch held')
 
 def review(s,c,receipt):

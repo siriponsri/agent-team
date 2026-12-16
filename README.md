@@ -31,3 +31,7 @@ node gpu/adopt-qa.ts /etc/agent-team/fleet.json /etc/agent-team/dr-policy.json
 ~~~
 
 The ingress record must match the service, unit and process instance from the exporter. Verify that only the broker can submit requests and that the server has a single generation slot before attesting exclusivity. A policy change requires a new qualification receipt. An unresolved dispatch requires reconciliation before retry. No fallback provider is enabled by this procedure.
+
+### Verified idle for adopted services
+
+Leave probe.allowVerifiedIdle disabled unless the authenticated observer explicitly supports the idle contract. A complete scoped five-minute window must prove the worker absent and the ledger clear, including unresolved work. Require verifiedIdle, healthy and complete set to true, no drain, zero requests, successes, errors and OOMs, empty queues and null latency and error rate. No traffic alone cannot qualify. Keep the DR device free of compute processes with at least 11264 MiB available. Never map the adopted model to that device. Normal latency gates remain in effect outside verified idle. Recheck before dispatch and reconcile ambiguous requests. Dashboard availability is not authorization.

@@ -2,7 +2,7 @@ import { readFileSync, realpathSync, statSync } from "node:fs";
 import { check } from "./schedule.ts";
 
 export type Scope = Record<"source"|"kind"|"model"|"build"|"revision"|"uuid",string>;
-export type Policy = {scope: Scope; minSamples:number; maxAgeMs:number; maxQAms:number; windowMs:number};
+export type Policy = {allowVerifiedIdle?:boolean; scope: Scope; minSamples:number; maxAgeMs:number; maxQAms:number; windowMs:number};
 export function validateDr(x: any, c:Policy, now=Date.now()) {
   check(x?.schema==="dr-qa/v1" && x.complete===true, "DR incomplete");
   for(const k of ["source","kind","model","build","revision","uuid"] as const){
@@ -16,6 +16,15 @@ export function validateDr(x: any, c:Policy, now=Date.now()) {
   const n=x.successfulSamples;
   check([n,x.requests,x.errors,x.oom,x.queued,x.ready,x.running,x.unresolved].every(
     v=>Number.isSafeInteger(v)&&v>=0),"DR unknown counts");
+  if(c.allowVerifiedIdle===true && n===0){
+    check(x.verifiedIdle===true && x.requests===0 && x.p95===null && x.errorRatePct===null &&
+      x.errors===0 && x.oom===0 && x.healthy===true && x.drain===false &&
+      [x.queued,x.ready,x.running,x.unresolved].every(v=>v===0),"DR not idle");
+    return {at:x.at,samples:0,windowMs:x.windowMs,p95:null,errors:0,oom:0,drain:false,
+      source:x.source,scope:c.scope,status:"verified-idle",verifiedIdle:true,complete:true,healthy:true,
+      requests:x.requests,successfulSamples:n,errorRatePct:x.errorRatePct,
+      queued:x.queued,ready:x.ready,running:x.running,unresolved:x.unresolved};
+  }
   check(n>=c.minSamples && x.requests===n+x.errors && x.errorRatePct===0 &&
     x.errors===0 && x.oom===0 && x.drain===false && x.healthy===true &&
     [x.queued,x.ready,x.running,x.unresolved].every(v=>v===0),"DR blocked");
