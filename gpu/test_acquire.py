@@ -1,5 +1,6 @@
 """No model bytes: tiny ASCII fixtures served only over loopback."""
 
+import os
 import tempfile
 import threading
 import unittest
@@ -52,6 +53,8 @@ class Tests(unittest.TestCase):
         cls.s.server_close()
 
     def setUp(self):
+        # Match the acquisition CLI even on shared hosts with a group-writable umask.
+        self.addCleanup(os.umask, os.umask(0o077))
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
@@ -61,6 +64,13 @@ class Tests(unittest.TestCase):
             path="fixture.gguf", sha256=m.sha(DATA), bytes=len(DATA), vision=False
         )
         self.p = dict(files=[self.f], manifest=m.sha(b"fixture"), vision=False)
+
+    def test_group_writable_artifact_is_refused(self):
+        artifact = self.root / "unsafe.gguf"
+        artifact.write_bytes(DATA)
+        artifact.chmod(0o660)
+        with self.assertRaisesRegex(ValueError, "UNSAFE_FILE"):
+            m.regular(artifact)
 
     def open(self, f, h):
         self.assertEqual(f["path"], "fixture.gguf")

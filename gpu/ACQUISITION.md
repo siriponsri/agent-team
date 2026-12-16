@@ -20,3 +20,13 @@ All data is confined to QML under /data/agent-team. The transfer uses direct HTT
 A serialized store lock protects free-space checks and per-bundle and SHA-256 locks protect publication. Budget the complete outstanding file even when a partial exists to allow a safe restart. Rollback copies already consume measured space. Strong ETags and exact Content-Range are required for resume. Ignored ranges restart from zero. Timeouts or interrupted writes keep private partials on the same filesystem for retry with the same plan. Hash failures discard invalid partials. Conflicting complete bundles are moved to quarantine and reported, never overwritten. Stop and reconcile active consumers before any manual cleanup. No timed deletion of partials, quarantine or older rollback bundles is automatic. Release the space only after identifying abandoned jobs and preserving rollback evidence.
 
 Read models/manifests for bounded receipts, progress and request bindings. A killed process can leave a STARTED or TRANSFERRING record. First inspect the supervisor and locks, then replay the same operation identity. A verified receipt confirms byte identity only. Preserve failure logs and reconcile any QA pressure before retry.
+
+## Selected model acceptance
+
+Keep the primary and explicit fallback in separate qualification runs. Never enable both based on one trial. Run the acquisition tests on Linux with Python 3. The fixture temporarily applies the private file mode mask used by the QML CLI.
+
+After both independent qualification runs, export the selected text profile rows unchanged from the site policy (one row per model, preserve JSON property order). Run the following on the protected evidence host with Node 24.
+
+    node gpu/selected-reports.ts SELECTED_PROFILES.json EVIDENCE_DIRECTORY
+
+The verifier checks both required manifest identities, separate reports and the existing task, operator and application evidence. A successful check covers stored evidence only. Recheck live admission before each dispatch. The existing-service pilot remains subject to its own fleet checks.
