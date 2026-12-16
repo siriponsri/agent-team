@@ -1,17 +1,22 @@
 :root {
+  --midnight: #1B2A4A;
+  --blue: #3B6FD9;
+  --sky: #A9C4F5;
+  --sun: #F2B84B;
+  --cloud: #F4F6FB;
   color-scheme: light;
-  --ink: #17263c;
-  --sub: #576a83;
-  --rule: #dfe5ee;
-  --mist: #f4f7fb;
-  --green: #175ee6;
-  --accent: #175ee6;
-  --soft: #edf3ff;
+  --ink: #1B2A4A;
+  --sub: #495D80;
+  --rule: #A9C4F5;
+  --mist: #F4F6FB;
+  --green: #3B6FD9;
+  --accent: #3B6FD9;
+  --soft: #E4EBFA;
   --alert: #a63420;
   color: var(--ink);
   background: var(--mist);
   font:
-    15px/1.55 "IBM Plex Sans",
+    16px/1.5 "IBM Plex Sans",
     "Noto Sans Thai",
     "Leelawadee UI",
     system-ui,
@@ -72,7 +77,7 @@ textarea {
   font: inherit;
   color: inherit;
   border: 1px solid #cad5e4;
-  border-radius: 9px;
+  border-radius: 3px;
   min-height: 42px;
   padding: 8px 13px;
   background: #fff;
@@ -119,7 +124,7 @@ button,
     border-color 0.18s;
 }
 button:hover {
-  background: #edf3ff;
+  background: #E4EBFA;
   border-color: #92b4ef;
 }
 button:disabled {
@@ -140,7 +145,7 @@ button.ghost {
   color: inherit;
 }
 button.ghost:hover {
-  background: #175ee613;
+  background: #3B6FD913;
 }
 button.danger {
   color: var(--alert);
@@ -277,7 +282,7 @@ main.stack {
   border-radius: 10px;
   display: grid;
   place-items: center;
-  background: #edf3ff;
+  background: #E4EBFA;
   color: var(--green);
   flex: none;
 }

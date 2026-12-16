@@ -19,6 +19,11 @@ export async function voyageFlow(
     ).status,
     401,
   );
+  await api(path + "/" + h.id, { environment: "QA" });
+  const registered = async () => (await api("voyage")).servers.find((row: { id: string }) => row.id === h.id);
+  assert.equal((await registered()).environment, "QA");
+  await api(path + "/" + h.id, { environment: null });
+  assert.equal((await registered()).environment, undefined);
   const post = (token: string, data: any = { cpu: 21 }) =>
     fetch(base + "voyage/heartbeat", {
       method: "POST",

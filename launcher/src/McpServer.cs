@@ -47,7 +47,7 @@ namespace ModelVoyage
                 "protocolVersion", version,
                 "capabilities", Json.O("tools", Json.O("listChanged", false)),
                 "serverInfo", Json.O("name", "modelvoyage", "version", Store.LauncherVersion),
-                "instructions", "Read-only ModelVoyage status for this Windows user. These tools cannot run coding tasks, edit files, submit jobs or access models.");
+                "instructions", "Read-only AI Operations status for this Windows user. These tools cannot run coding tasks, edit files, submit jobs or access models.");
         }
 
         private static object ToolsList()
@@ -60,7 +60,7 @@ namespace ModelVoyage
                     "inputSchema", emptySchema),
                 Json.O(
                     "name", "modelvoyage",
-                    "description", "Read-only ModelVoyage fleet status from GET /api/v1/voyage: registered servers, latest telemetry samples and model aliases.",
+                    "description", "Read-only AI Operations fleet status from GET /api/v1/voyage: registered servers, latest telemetry samples and model aliases.",
                     "inputSchema", emptySchema)
             ));
         }

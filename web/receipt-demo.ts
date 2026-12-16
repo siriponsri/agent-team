@@ -54,10 +54,10 @@ const data = JSON.stringify([...fixture("duplicate")]).replaceAll(
 const html =
   '<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
   "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">" +
-  "<title>ModelVoyage SYNTHETIC_DEMO</title><style>" +
+  "<title>AI Operations SYNTHETIC_DEMO</title><style>" +
   css +
   'body{padding:1rem;overflow:auto;height:auto} #root{height:auto} a[href="#voyage"]{display:none} .intro{max-width:52rem;margin:0 auto 1rem}</style>' +
-  '<body><div class="intro"><strong>ModelVoyage SYNTHETIC_DEMO</strong><p>ลองพิมพ์ “เปิด ModelVoyage แล้วพาไปดูงาน DR QA รอบล่าสุด” เลือกงานวันที่ 10 เพื่อดูผล หรือวันที่ 8 เพื่อดูกรณีหลักฐานหาย</p></div><div id="root"></div>' +
+  '<body><div class="intro"><strong>AI Operations SYNTHETIC_DEMO</strong><p>ลองพิมพ์ “เปิด AI Operations แล้วพาไปดูงาน DR QA รอบล่าสุด” เลือกงานวันที่ 10 เพื่อดูผล หรือวันที่ 8 เพื่อดูกรณีหลักฐานหาย</p></div><div id="root"></div>' +
   '<script type="module">const demoData=new Map(' +
   data +
   ');window.fetch=async(url,init)=>{if(init?.method && init.method!=="GET")throw Error();const item=demoData.get(String(url).replace(/^\\/api\\/v1/,""));return new Response(typeof item==="string"?item:JSON.stringify(item??{}),{status:item?200:404})};\n' +

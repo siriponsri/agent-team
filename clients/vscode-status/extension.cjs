@@ -3,18 +3,23 @@ const fs = require("node:fs");
 const path = require("node:path");
 const cp = require("node:child_process");
 const readline = require("node:readline");
+function selectProfile(servers) {
+  const profile = servers?.agentTeam || servers?.agent_team_qml;
+  if (!profile || !/^(node|node\.exe)$/i.test(path.basename(profile.command || "")) ||
+      !Array.isArray(profile.args) || typeof profile.args[0] !== "string" ||
+      !path.isAbsolute(profile.args[0]) ||
+      !["qml-client.mjs", "agent-team.mjs"].includes(path.basename(profile.args[0])) ||
+      profile.args[1] !== "mcp" ||
+      (profile.args.length !== 2 && !(profile.args.length === 3 && profile.args[2] === "--stdio")))
+    throw Error("Unsupported profile");
+  return profile;
+}
 async function reply() {
   const file = path.join(process.env.APPDATA, "Code", "User", "mcp.json");
-  const profile = JSON.parse(
+  const servers = JSON.parse(
     fs.readFileSync(file, "utf8").replace(/^\uFEFF/, ""),
-  ).servers.agent_team_qml;
-  if (
-    profile.command !== "node" ||
-    !path.isAbsolute(profile.args[0]) ||
-    path.basename(profile.args[0]) !== "qml-client.mjs" ||
-    profile.args[1] !== "mcp"
-  )
-    throw Error("Unsupported profile");
+  ).servers;
+  const profile = selectProfile(servers);
   const child = cp.spawn(profile.command, profile.args, {
     windowsHide: true,
     stdio: ["pipe", "pipe", "ignore"],
@@ -85,3 +90,4 @@ exports.activate = (context) =>
       }
     }),
   );
+exports.selectProfile = selectProfile;

@@ -146,11 +146,12 @@ export async function voyage(c: DB, parts: string[], method: string, b: any) {
       await put(c, alias, key, { ...data, id: key, enabled: true });
       return { id: key };
     }
-    const { name } = z.strictObject({ name: label }).parse(b);
+    const { name, environment } = z.strictObject({ name: label, environment: label.optional() }).parse(b);
     const nonce = id();
     await put(c, host, key, {
       id: key,
       name,
+      ...(environment ? { environment } : {}),
       nonce,
       enabled: true,
       lastSeen: null,
@@ -164,6 +165,7 @@ export async function voyage(c: DB, parts: string[], method: string, b: any) {
   const d = z
     .strictObject({
       name: label.optional(),
+      ...(bucket === host ? { environment: label.nullable().optional() } : {}),
       enabled: z.boolean().optional(),
       remove: z.literal(true).optional(),
       rotate: z.literal(true).optional(),
@@ -179,6 +181,10 @@ export async function voyage(c: DB, parts: string[], method: string, b: any) {
     return { id: key };
   }
   if (d.name) v.name = d.name;
+  if ("environment" in d) {
+    if (d.environment === null) delete v.environment;
+    else if (d.environment) v.environment = d.environment;
+  }
   if (d.enabled !== undefined) v.enabled = d.enabled;
   if (d.rotate) v.nonce = id();
   if (bucket === host && (d.rotate || !v.enabled)) {

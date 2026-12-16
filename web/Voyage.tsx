@@ -63,6 +63,7 @@ type Sample = {
 };
 type Entry = { id: string; name: string; enabled: boolean };
 export type Host = Entry & {
+  environment?: string;
   lastSeen: string | null;
   online: boolean;
   sample: Sample | null;
@@ -124,12 +125,17 @@ export default function Voyage({ en, admin, projection = false, overview }: { ov
     const tick = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(tick);
   }, [projection]);
-  const servers: Host[] = (source.data?.servers ?? []).map((h: Host) => {
+  const [environment, setEnvironment] = useState("");
+  const allServers: Host[] = (source.data?.servers ?? []).map((h: Host) => {
     if (!projection) return h;
     const age = now - Date.parse(h.lastSeen ?? "");
     return age >= -5000 && age <= 25000 ? h : {...h, online:false, sample:null, history:[]};
   }),
     aliases: Alias[] = source.data?.models ?? [];
+  const unavailable: {id:string; name:string; environment:string; reason:string}[] = source.data?.unavailable ?? [];
+  const environments = Array.from(new Set([...allServers.map(h => h.environment), ...unavailable.map(h => h.environment)].filter(Boolean))) as string[];
+  const servers = allServers.filter(h => !environment || h.environment === environment);
+  const unavailableVisible = unavailable.filter(h => !environment || h.environment === environment);
   const [filter, setFilter] = useState(""),
     [find, setFind] = useState(""),
     [editor, setEditor] = useState<Editor>(),
@@ -281,17 +287,17 @@ export default function Voyage({ en, admin, projection = false, overview }: { ov
     }
   }
   return (
-    <section className="stack voyage" aria-label="ModelVoyage">
+    <section className="stack voyage" aria-label="AI Operations">
       {overview?.(source.data && servers.some(h=>h.sample && online(h)) ? {
-      online: servers.filter(online).length, total: servers.length, models: rows.length,
+      online: servers.filter(online).length, total: servers.length + unavailableVisible.length, models: rows.length,
       at: Math.max(...servers.filter(h=>h.sample && online(h)).map(h=>Date.parse(h.lastSeen || "")))
     } : null)}
-      {projection ? <p>ModelVoyage / QML ดูสถานะเท่านั้น ข้อมูลการใช้หน่วยความจำไม่ได้ยืนยันว่ามีคำขออยู่</p> : <>
+      {projection ? <p>AI Operations ดูสถานะเท่านั้น ข้อมูลการใช้หน่วยความจำไม่ได้ยืนยันว่ามีคำขออยู่</p> : <>
       <a href="#receipts">{t("ค้นหาผลทดสอบ", "Find test results")}</a>
       <Fleet en={en}/></>}
       <div className="spread">
         <div>
-          {!overview && <h1>{t("ภาพรวมระบบ", "System overview")}</h1>}
+          {!overview && <h1>AI Operations</h1>}
           {source.data && !overview && (
             <small>
               {t("ออนไลน์", "Online")} {servers.filter(online).length} /{" "}
@@ -327,9 +333,11 @@ export default function Voyage({ en, admin, projection = false, overview }: { ov
           )}
         </div>
       </div>
+      {source.data && environments.length > 0 && <label className="mv-environment">Environment<select value={environment} onChange={e => {setEnvironment(e.target.value); setFilter("")}}><option value="">{t("ทุกสภาพแวดล้อม", "All environments")}</option>{environments.map(e => <option key={e} value={e}>{e}</option>)}</select></label>}
       <Load source={source} />
       {source.data && (
         <>
+          {!!unavailableVisible.length && <section className="mv-unavailable"><h2>Unavailable servers</h2><p>{t("ไม่มีข้อมูลล่าสุดที่ใช้แสดงค่าของเครื่องเหล่านี้", "No current reading is available for these servers.")}</p>{unavailableVisible.map(h => <div className="mv-unavailable-row" key={h.id}><strong>{h.name}</strong><span>{h.environment}</span><span>{({NO_DATA:t("ยังไม่มีข้อมูล", "No data"), STALE:t("ข้อมูลเก่า", "Stale"), INVALID:t("ข้อมูลไม่ถูกต้อง", "Invalid data"), DISABLED:t("พักติดตาม", "Monitoring disabled")} as Record<string,string>)[h.reason] || h.reason}</span></div>)}</section>}
           {!!attention.length && (
             <div className="mv-notice">
               <TriangleAlert size={19} />
@@ -350,17 +358,23 @@ export default function Voyage({ en, admin, projection = false, overview }: { ov
               </button>
             </div>
           )}
+          {!!servers.length && <section className="ops-host-table" aria-labelledby="host-overview-title">
+            <div className="ops-section-head"><div><h2 id="host-overview-title">Host overview</h2><p>{t("ค่าล่าสุดแยกตามเครื่อง เวลาแสดงตามข้อมูลที่ได้รับ", "Latest readings by host, with their reported time.")}</p></div></div>
+            <table><thead><tr><th scope="col">Host</th><th scope="col">Status</th><th scope="col">CPU</th><th scope="col">RAM</th><th scope="col">GPU</th><th scope="col">Last reported</th></tr></thead>
+              <tbody>{servers.map(h => { const sample = h.enabled && h.online ? h.sample : null; const gpuValues=(sample?.gpus ?? []).flatMap(g => g.util == null ? [] : [g.util]); const avg=gpuValues.length ? gpuValues.reduce((a,b)=>a+b,0)/gpuValues.length : undefined; return <tr key={h.id}><th scope="row" data-label="Host">{h.name}<small>{h.environment || t("ไม่ระบุ environment", "Environment unspecified")}</small></th><td data-label="Status">{badge(!h.enabled ? "paused" : h.online ? "online" : h.lastSeen ? "stale" : "pending")}</td><td data-label="CPU">{fmt(sample?.cpu,"%")}</td><td data-label="RAM">{fmt(ratio(sample?.ram,sample?.ramTotal),"%")}</td><td data-label="GPU">{fmt(avg,"%")}</td><td data-label="Last reported">{h.lastSeen ? date(h.lastSeen) : t("ยังไม่มีข้อมูล", "No reading")}</td></tr>})}</tbody></table>
+            <p className="ops-table-note">{t("GPU คือค่าเฉลี่ยเฉพาะอุปกรณ์ที่รายงานค่า เครื่องหมายขีดหมายถึงไม่มีค่าที่วัดได้", "GPU is the average of devices reporting utilization. A dash means no measurement.")}</p>
+          </section>}
           {!!servers.length && <ResourceChart servers={servers} en={en} zeroBased={projection} />}
           {!projection && servers.length > 0 && <Topology en={en} />}
           <details className="mv-detail" ref={details} open={!servers.length}>
             <summary>
               <Server size={18} />
-              {t("รายละเอียดเซิร์ฟเวอร์", "Server details")} ({servers.length})
+              Server details ({servers.length})
               <ChevronDown size={17} />
             </summary>
             <div className="spread">
               <h2>
-                <Server size={19} /> {t("เซิร์ฟเวอร์", "Servers")}
+                <Server size={19} /> Servers
               </h2>
               <small>
                 {t(
@@ -369,9 +383,9 @@ export default function Voyage({ en, admin, projection = false, overview }: { ov
                 )}
               </small>
             </div>
-            {!servers.length && (
+            {!servers.length && !unavailableVisible.length && (
               <div className="card stack tight">
-                <h3>{t("ยังไม่ได้เชื่อมต่อเซิร์ฟเวอร์", "No servers connected")}</h3>
+                <h3>No servers connected</h3>
                 <p>
                   {admin
                     ? t(
@@ -402,7 +416,7 @@ export default function Voyage({ en, admin, projection = false, overview }: { ov
                             : h.online
                               ? "online"
                               : h.lastSeen
-                                ? "offline"
+                                ? "stale"
                                 : "pending",
                         )}
                         {admin && (
@@ -415,6 +429,7 @@ export default function Voyage({ en, admin, projection = false, overview }: { ov
                         )}
                       </div>
                     </div>
+                    {h.environment && <small>Environment: {h.environment}</small>}
                     {h.lastSeen && (
                       <small>
                         {online(h)
@@ -517,7 +532,7 @@ export default function Voyage({ en, admin, projection = false, overview }: { ov
           <section className="card stack mv-table">
             <div className="spread">
               <h2>
-                <Boxes size={19} /> {projection ? "โปรเซสที่ใช้ GPU" : t("โมเดลทั้งหมด", "All models")} (
+                <Boxes size={19} /> {projection ? "GPU processes" : "Models"} (
                 {visible.length})
               </h2>
               <div className="row">
@@ -651,7 +666,7 @@ export default function Voyage({ en, admin, projection = false, overview }: { ov
       )}
       {!projection && <section className="card stack">
         <div className="spread">
-          <h2>{t("งานล่าสุดของทีม", "Recent team jobs")}</h2>
+          <h2>Recent team jobs</h2>
           <a href="#home">{t("ดูงานทั้งหมด", "All jobs")}</a>
         </div>
         <Load source={recent} />
@@ -677,7 +692,7 @@ export default function Voyage({ en, admin, projection = false, overview }: { ov
         >
           {action.receipt?.token ? (
             <div className="stack">
-              <h2 id="mv-title">{t("เชื่อมต่อเครื่อง", "Connect server")}</h2>
+              <h2 id="mv-title">Connect server</h2>
               <p>
                 {t(
                   "ส่งรหัสนี้ให้ผู้ดูแลเครื่องผ่านช่องทางปลอดภัย รหัสจะแสดงครั้งนี้เท่านั้น หากหายให้สร้างใหม่",
@@ -776,16 +791,21 @@ export default function Voyage({ en, admin, projection = false, overview }: { ov
               onSubmit={(e) => {
                 e.preventDefault();
                 const body = Object.fromEntries(new FormData(e.currentTarget));
-                save(
-                  Object.fromEntries(
-                    Object.entries(body).map(([k, v]) => [k, String(v).trim()]),
-                  ),
+                const values: Row = Object.fromEntries(
+                  Object.entries(body).map(([k, v]) => [k, String(v).trim()]),
                 );
+                if (isServer) {
+                  const next = values.environment;
+                  const previous = (item as Host | undefined)?.environment || "";
+                  if (next === previous) delete values.environment;
+                  else if (!next) values.environment = item ? null : undefined;
+                }
+                save(values);
               }}
             >
               <h2 id="mv-title">
                 {item
-                  ? t("จัดการ ", "Manage ") + item.name
+                  ? "Manage " + item.name
                   : isServer
                     ? addServer
                     : addModel}
@@ -839,6 +859,7 @@ export default function Voyage({ en, admin, projection = false, overview }: { ov
                   )}
                 </>
               )}
+              {isServer && <label>Environment<input name="environment" maxLength={64} defaultValue={(item as Host | undefined)?.environment || ""} placeholder={t("ไม่ระบุได้", "Optional")} /></label>}
               <label>
                 {t("ชื่อที่แสดง", "Display name")}
                 <input

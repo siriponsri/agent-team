@@ -88,9 +88,9 @@ export default function Receipts() {
     }
   }
   return (
-    <section className="stack receipt-search" aria-label="ModelVoyage">
-      <a href="#voyage">{t("กลับไปที่ ModelVoyage", "Back to ModelVoyage")}</a>
-      <h1>{t("ค้นหาผลทดสอบ", "Find test results")}</h1>
+    <section className="stack receipt-search" aria-label="AI Operations">
+      <a href="#voyage">{t("กลับไปที่ AI Operations", "Back to AI Operations")}</a>
+      <h1>Find test results</h1>
       <form
         className="row"
         onSubmit={(e) => {

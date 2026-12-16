@@ -1,6 +1,8 @@
-# ModelVoyage for Windows launcher
+# Agent Team Launcher
 
-Per-user Windows installer and local read-only bridge for ModelVoyage. It is built only with the built-in .NET Framework `csc.exe` and a PowerShell script, uses only Framework libraries, and never bundles Node, Python or external packages.
+For coding in T3 Code, install the separate canonical job bridge described in `clients/README.md` using its job credential. After installation, use **Copy coding profile** in the window or run `install.exe --cli coding-profile` to obtain its T3 Local ACP command and arguments; select **AI Operations** as the display name. Node must be available on PATH. The status key below cannot submit jobs. The launcher `acp` profile is for read-only status only.
+
+Per-user Windows installer and local read-only bridge for AI Operations. It is built only with the built-in .NET Framework `csc.exe` and a PowerShell script, uses only Framework libraries, and never bundles Node, Python or external packages.
 
 The launcher is intentionally narrow. It stores a trusted HTTPS portal origin or the dedicated SSH loopback endpoint and a personal portal API key, then exposes only two read-only routes:
 
@@ -156,5 +158,5 @@ Covered checks:
 
 - No live portal, real API key, real T3 Code/VS Code installation or native client UI was exercised in this task. Those remain integration/acceptance work for the deployer.
 - Production HTTPS success against a publicly trusted certificate was not run in the disposable environment; only the identical client code via the loopback test build and production rejection/TLS failure paths were exercised.
-- The WinForms window opened successfully (`ModelVoyage for Windows`, 906x653 outer size at 96 DPI) but a pixel screenshot could not be captured in this non-interactive desktop session; visual inspection at 100%, 125% and 150% scaling remains a manual QA step.
+- A previous WinForms window opened successfully (906x653 outer size at 96 DPI), but no pixel screenshot was captured. Visual inspection of the current window at 100%, 125% and 150% scaling remains a manual QA step.
 - T3 Code has no automatic provider registration here; the task calls for manual provider form values, which are shown and copyable.

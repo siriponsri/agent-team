@@ -160,14 +160,14 @@ namespace ModelVoyage
         {
             try
             {
-                if (File.Exists(Home)) throw new MvException("The ModelVoyage data folder path is a file.");
+                if (File.Exists(Home)) throw new MvException("The Agent Team Launcher data folder path is a file.");
                 Directory.CreateDirectory(Home);
                 RestrictDirectory(Home);
             }
             catch (MvException) { throw; }
             catch (Exception)
             {
-                throw new MvException("Could not create or protect the ModelVoyage data folder for this Windows user.");
+                throw new MvException("Could not create or protect the Agent Team Launcher data folder for this Windows user.");
             }
         }
 
@@ -183,11 +183,11 @@ namespace ModelVoyage
             catch (MvException) { throw; }
             catch (Exception)
             {
-                throw new MvException("Saved configuration is invalid. Run install.exe to configure ModelVoyage again.");
+                throw new MvException("Saved configuration is invalid. Run install.exe to configure Agent Team Launcher again.");
             }
             long? schema = Json.GetLong(doc, "schema");
             if (schema != 1)
-                throw new MvException("Saved configuration uses an unsupported schema. Run install.exe to configure ModelVoyage again.");
+                throw new MvException("Saved configuration uses an unsupported schema. Run install.exe to configure Agent Team Launcher again.");
             LauncherConfig cfg = new LauncherConfig();
             cfg.Origin = OriginPolicy.Normalize(Json.GetString(doc, "origin"));
             cfg.InstalledAt = Json.GetString(doc, "installedAt");
@@ -198,7 +198,7 @@ namespace ModelVoyage
         public string ReadSecret()
         {
             if (!File.Exists(SecretPath))
-                throw new MvException("No API key is stored for this Windows user. Run install.exe to configure ModelVoyage.");
+                throw new MvException("No API key is stored for this Windows user. Run install.exe to configure Agent Team Launcher.");
             byte[] blob = ReadFileCapped(SecretPath, MaxSecretBytes);
             byte[] plain = null;
             try
@@ -284,11 +284,11 @@ namespace ModelVoyage
             }
             catch (IOException)
             {
-                throw new MvException("Could not update the installed launcher. Close any running ModelVoyage client and try again.");
+                throw new MvException("Could not update the installed launcher. Close any running Agent Team Launcher client and try again.");
             }
             catch (UnauthorizedAccessException)
             {
-                throw new MvException("Could not update the installed launcher. Close any running ModelVoyage client and try again.");
+                throw new MvException("Could not update the installed launcher. Close any running Agent Team Launcher client and try again.");
             }
             finally
             {

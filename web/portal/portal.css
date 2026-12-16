@@ -30,12 +30,12 @@
 .mv-portal > nav button {
   font: inherit;
   padding: 10px 14px;
-  border-radius: 8px;
+  border-radius: 3px;
   border: 1px solid #8995a8;
   min-width: 0;
 }
 .mv-auth button[type="submit"] {
-  background: #184d95;
+  background: #1B2A4A;
   color: white;
 }
 .mv-auth summary,

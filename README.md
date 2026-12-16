@@ -1,6 +1,6 @@
 # Agent Team
 
-Agent Team connects a private control service to independent workspace runners. The client bridges use ACP, AHP and MCP. ModelVoyage is part of the web client.
+Agent Team connects a private control service to independent workspace runners. The client bridges use ACP, AHP and MCP. AI Operations is part of the web client.
 
 ## สถานะการใช้งาน
 

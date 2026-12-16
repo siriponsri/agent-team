@@ -561,7 +561,7 @@ function UserEditor({
 
   return (
     <div className="pa-editbox">
-      <h3>แก้ไขสิทธิ์ของ {user.email || "ผู้ใช้"}</h3>
+      <h3>Edit access for {user.email || "member"}</h3>
       <p className="pa-edit-intro">
         เลือกสถานะ ช่วงเวลาที่เรียกผ่าน IDE และโควต้ารายวัน การเปลี่ยนแปลงมีผลกับบัญชีนี้ทันทีหลังบันทึก
       </p>
@@ -1098,7 +1098,7 @@ export default function Account({ me, refresh }: { me: any; refresh: () => void 
       <header className="pa-masthead">
         <div className="pa-masthead-copy">
           <p className="pa-kicker">บัญชีผู้ใช้</p>
-          <h1>คีย์และการเข้าถึง</h1>
+          <h1>Account access</h1>
           <p className="pa-lede">
             สร้างคีย์สำหรับ IDE ตรวจดูโควต้ารายวัน และดูว่าบัญชีนี้เรียกใช้งานได้ในช่วงเวลาใด
           </p>
@@ -1132,7 +1132,7 @@ export default function Account({ me, refresh }: { me: any; refresh: () => void 
           <section className="pa-block" aria-labelledby={`${baseId}-quota-title`}>
             <h2 className="pa-block-title" id={`${baseId}-quota-title`}>
               <Clock size={15} strokeWidth={1.8} aria-hidden="true" />
-              โควต้ารายวัน
+              Daily quota
             </h2>
             {!hasLimit ? (
               <>
@@ -1186,7 +1186,7 @@ export default function Account({ me, refresh }: { me: any; refresh: () => void 
 
           <section className="pa-block" aria-labelledby={`${baseId}-window-title`}>
             <h2 className="pa-block-title" id={`${baseId}-window-title`}>
-              ช่วงเวลาที่เรียกได้
+              Access hours
             </h2>
             <p className="pa-window-value">{windowLabel(account.start, account.end)}</p>
             <p className="pa-side-note">ระบบใช้เวลาไทยเป็นหลักสำหรับช่วงเวลารายวัน</p>
@@ -1236,7 +1236,7 @@ export default function Account({ me, refresh }: { me: any; refresh: () => void 
               <>
                 <div className="pa-panel-head">
                   <div>
-                    <h2>คีย์ API สำหรับ IDE</h2>
+                    <h2>API keys</h2>
                     <p>
                       สร้างคีย์เพื่อเชื่อม IDE เข้ากับบัญชีนี้ แต่ละคีย์แสดงเต็มเพียงครั้งเดียวหลังสร้าง
                       และกู้คืนไม่ได้หลังเพิกถอน
@@ -1251,7 +1251,7 @@ export default function Account({ me, refresh }: { me: any; refresh: () => void 
 
                 <section className="pa-create" aria-labelledby={`${baseId}-create-title`}>
                   <div className="pa-create-head">
-                    <h3 id={`${baseId}-create-title`}>สร้างคีย์ใหม่</h3>
+                    <h3 id={`${baseId}-create-title`}>Create key</h3>
                     <p className="pa-create-lede">
                       <span>ตั้งชื่อแยกตามเครื่องหรือโปรเจกต์</span>{" "}
                       <span>เลือกอายุคีย์ได้ 1 ถึง 90 วัน</span>
@@ -1382,7 +1382,7 @@ export default function Account({ me, refresh }: { me: any; refresh: () => void 
                 ) : null}
 
                 <div className="pa-subhead">
-                  <h3>คีย์ทั้งหมด</h3>
+                  <h3>All keys</h3>
                   <p>เรียงคีย์ที่ใช้งานได้ก่อน ตามด้วยคีย์ที่หมดอายุและถูกเพิกถอน</p>
                 </div>
 
@@ -1423,7 +1423,7 @@ export default function Account({ me, refresh }: { me: any; refresh: () => void 
                       <KeyRound size={20} strokeWidth={1.8} />
                     </span>
                     <div>
-                      <h3>ยังไม่มีคีย์ API</h3>
+                      <h3>No API keys</h3>
                       <p>สร้างคีย์แรกด้านบนเพื่อเชื่อม IDE เข้ากับบัญชีนี้</p>
                     </div>
                   </div>
@@ -1522,7 +1522,7 @@ export default function Account({ me, refresh }: { me: any; refresh: () => void 
               <>
                 <div className="pa-panel-head">
                   <div>
-                    <h2>ผู้ใช้และการเข้าถึง</h2>
+                    <h2>Users and access</h2>
                     <p>
                       กำหนดสถานะ ช่วงเวลาที่เรียกผ่าน IDE และโควต้ารายวันของผู้ใช้แต่ละคน
                       <br />
@@ -1573,7 +1573,7 @@ export default function Account({ me, refresh }: { me: any; refresh: () => void 
                       <KeyRound size={20} strokeWidth={1.8} />
                     </span>
                     <div>
-                      <h3>ยังไม่มีผู้ใช้ในระบบ</h3>
+                      <h3>No users</h3>
                       <p>เมื่อมีบัญชีลงทะเบียน รายชื่อและสิทธิ์การเข้าถึงจะแสดงที่นี่</p>
                     </div>
                   </div>
@@ -1633,7 +1633,7 @@ export default function Account({ me, refresh }: { me: any; refresh: () => void 
                           <Search size={20} strokeWidth={1.8} />
                         </span>
                         <div>
-                          <h3>ไม่พบผู้ใช้ที่ตรงกับตัวกรอง</h3>
+                          <h3>No matching users</h3>
                           <p>ลองค้นหาด้วยอีเมลส่วนอื่น หรือล้างตัวกรองเพื่อดูรายชื่อทั้งหมด</p>
                           <button
                             type="button"
@@ -1771,7 +1771,7 @@ export default function Account({ me, refresh }: { me: any; refresh: () => void 
               <>
                 <div className="pa-panel-head">
                   <div>
-                    <h2>บันทึกกิจกรรมล่าสุด</h2>
+                    <h2>Recent activity</h2>
                     <p>
                       ดูว่าใครเข้าสู่ระบบ สร้างหรือเพิกถอนคีย์ และมีการเปลี่ยนสิทธิ์เมื่อใด
                       เวลาทั้งหมดเป็นเวลาไทย
@@ -1814,7 +1814,7 @@ export default function Account({ me, refresh }: { me: any; refresh: () => void 
                       <Clock size={20} strokeWidth={1.8} />
                     </span>
                     <div>
-                      <h3>ยังไม่มีกิจกรรมในระบบ</h3>
+                      <h3>No activity</h3>
                       <p>เมื่อมีการเข้าสู่ระบบหรือสร้างคีย์ รายการล่าสุดจะแสดงที่นี่</p>
                     </div>
                   </div>

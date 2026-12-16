@@ -57,7 +57,7 @@ namespace ModelVoyage
         {
             LauncherConfig cfg = store.LoadConfig();
             if (cfg == null)
-                throw new MvException("ModelVoyage is not configured for this Windows user. Run install.exe first.");
+                throw new MvException("Agent Team Launcher is not configured for this Windows user. Run install.exe first.");
             return cfg;
         }
 
@@ -174,7 +174,7 @@ namespace ModelVoyage
             if (code == 429)
                 return new MvException("Portal quota or rate limit reached (HTTP 429).");
             if (code == 503)
-                return new MvException("Portal or ModelVoyage feed is unavailable (HTTP 503).");
+                return new MvException("Portal or AI Operations feed is unavailable (HTTP 503).");
             return new MvException("Portal request failed (HTTP " + code + ").");
         }
     }

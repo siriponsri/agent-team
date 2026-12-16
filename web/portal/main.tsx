@@ -7,6 +7,11 @@ import Voyage from "../Voyage.tsx";
 import Landing from "./Landing.tsx";
 import Account from "./Account.tsx";
 import "./portal.css";
+function english() {
+  try { return localStorage.getItem("aiops.language") !== "th"; }
+  catch { return true; }
+}
+function translate(en: string, th: string) { return english() ? en : th; }
 async function request(path: string, body?: object) {
   const res = await fetch(
     "/api/v1/" + path,
@@ -21,8 +26,8 @@ async function request(path: string, body?: object) {
   if (!res.ok)
     throw Error(
       res.status === 429
-        ? "ลองอีกครั้งในหนึ่งนาที"
-        : "ตรวจข้อมูลเข้าสู่ระบบและสิทธิ์ที่ได้รับจากผู้ดูแล",
+        ? translate("Try again in one minute.", "ลองอีกครั้งในหนึ่งนาที")
+        : translate("Check your sign-in details and account permissions.", "ตรวจข้อมูลเข้าสู่ระบบและสิทธิ์ที่ได้รับจากผู้ดูแล"),
     );
   return res.json();
 }
@@ -73,11 +78,11 @@ function Portal() {
       form.reset();
       if (route === "register") {
         open("login");
-        tell("หากอีเมลนี้ยังไม่ได้ลงทะเบียน โปรดรอผู้ดูแลอนุมัติบัญชี");
+        tell(translate("If this address is new, wait for administrator approval.", "หากอีเมลนี้ยังไม่ได้ลงทะเบียน โปรดรอผู้ดูแลอนุมัติบัญชี"));
       } else if (route === "password") {
         user(null);
         open("login");
-        tell("เปลี่ยนรหัสผ่านแล้ว โปรดเข้าสู่ระบบใหม่ คีย์เดิมถูกเพิกถอนแล้ว");
+        tell(translate("Password changed. Sign in again. Previous keys have been revoked.", "เปลี่ยนรหัสผ่านแล้ว โปรดเข้าสู่ระบบใหม่ คีย์เดิมถูกเพิกถอนแล้ว"));
       } else {
         await refresh();
         open("dashboard");
@@ -91,12 +96,12 @@ function Portal() {
   return (
     <main className="mv-portal">
       <nav>
-        <b>ModelVoyage</b>
+        <b>AI Operations</b>
         {me && !me.mustChange ? (
           <>
-            <button onClick={() => open("dashboard")}>ภาพรวม</button>
-            <button onClick={() => open("account")}>บัญชีและ API Key</button>
-            <button onClick={() => open("password")}>เปลี่ยนรหัสผ่าน</button>
+            <button onClick={() => open("dashboard")} aria-current={route === "dashboard" ? "page" : undefined}>Team monitoring</button>
+            <button onClick={() => open("account")} aria-current={route === "account" ? "page" : undefined}>Account</button>
+            <button onClick={() => open("password")} aria-current={route === "password" ? "page" : undefined}>Password</button>
           </>
         ) : null}
         {me ? (
@@ -107,16 +112,16 @@ function Portal() {
               open("home");
             }}
           >
-            ออกจากระบบ
+            {translate("Sign out", "ออกจากระบบ")}
           </button>
         ) : (
-          <button onClick={() => open("home")}>กลับหน้าหลัก</button>
+          <button onClick={() => open("home")}>{translate("Home", "กลับหน้าหลัก")}</button>
         )}
       </nav>
       {route === "dashboard" ? (
         <>
           <Voyage
-            en={false}
+            en={english()}
             admin={false}
             overview={(v) => <DashboardHeader data={v} />}
             projection
@@ -128,14 +133,14 @@ function Portal() {
         <form className="mv-auth" key={route} onSubmit={submit}>
           <h1>
             {route === "register"
-              ? "สมัครสมาชิก"
+              ? "Register"
               : route === "password"
-                ? "ตั้งรหัสผ่านใหม่"
-                : "เข้าสู่ระบบ"}
+                ? "Set password"
+                : "Sign in"}
           </h1>
           {route !== "password" ? (
             <label>
-              {route === "register" ? "อีเมล" : "อีเมลหรือชื่อผู้ดูแล"}
+              {route === "register" ? translate("Email", "อีเมล") : translate("Email or admin username", "อีเมลหรือชื่อผู้ดูแล")}
               <input
                 name="email"
                 type={route === "register" ? "email" : "text"}
@@ -146,7 +151,7 @@ function Portal() {
           ) : (
             !me.mustChange && (
               <label>
-                รหัสผ่านปัจจุบัน
+                {translate("Current password", "รหัสผ่านปัจจุบัน")}
                 <input
                   name="current"
                   type="password"
@@ -157,7 +162,7 @@ function Portal() {
             )
           )}
           <label>
-            {route === "login" ? "รหัสผ่าน" : "รหัสผ่านใหม่อย่างน้อย 12 ตัวอักษร"}
+            {route === "login" ? translate("Password", "รหัสผ่าน") : translate("New password (12 characters minimum)", "รหัสผ่านใหม่อย่างน้อย 12 ตัวอักษร")}
             <input
               name="password"
               type="password"
@@ -171,30 +176,30 @@ function Portal() {
           </label>
           {route === "login" && (
             <details>
-              <summary>เปิดบัญชีผู้ดูแลครั้งแรก</summary>
+              <summary>{translate("First-time administrator activation", "เปิดบัญชีผู้ดูแลครั้งแรก")}</summary>
               <label>
-                รหัสเปิดใช้งานส่วนตัว
+                {translate("Private activation code", "รหัสเปิดใช้งานส่วนตัว")}
                 <input name="proof" type="password" autoComplete="off" />
               </label>
             </details>
           )}
           {route === "password" && (
-            <p>เมื่อเปลี่ยนแล้ว ทุกอุปกรณ์ต้องเข้าสู่ระบบใหม่และสร้าง API Key ใหม่</p>
+            <p>{translate("Changing your password signs you out on all devices and revokes all API keys.", "เมื่อเปลี่ยนแล้ว ทุกอุปกรณ์ต้องเข้าสู่ระบบใหม่และสร้าง API Key ใหม่")}</p>
           )}
           <p role="status">{msg}</p>
           <button disabled={sending} type="submit">
             {route === "register"
-              ? "ส่งคำขอสมัคร"
+              ? translate("Request an account", "ส่งคำขอสมัคร")
               : route === "password"
-                ? "บันทึกรหัสผ่าน"
-                : "เข้าสู่ระบบ"}
+                ? translate("Save password", "บันทึกรหัสผ่าน")
+                : translate("Sign in", "เข้าสู่ระบบ")}
           </button>
           {!me && (
             <button
               type="button"
               onClick={() => open(route === "register" ? "login" : "register")}
             >
-              {route === "register" ? "มีบัญชีแล้ว" : "สมัครสมาชิก"}
+              {route === "register" ? translate("Already registered?", "มีบัญชีแล้ว") : translate("Create an account", "สมัครสมาชิก")}
             </button>
           )}
         </form>

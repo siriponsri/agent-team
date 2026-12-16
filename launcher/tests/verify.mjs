@@ -336,6 +336,8 @@ async function main() {
   assert.equal(setup.status, 0, "setup failed:\n" + outputOf(setup));
   assert.equal(outputOf(setup).includes(TEST_KEY), false, "API key printed by setup");
   assert.match(setup.stdout, /Installed for this Windows user/);
+  assert.match(setup.stdout, /Agent Team Launcher setup/);
+  assert.doesNotMatch(setup.stdout, /ModelVoyage for Windows/);
   assert.equal(hits.length, 1);
   assert.equal(hits[0].url, "/api/v1/me");
   assert.equal(hits[0].method, "GET");
@@ -395,6 +397,20 @@ async function main() {
   assert.deepEqual(profiles.vscodeAddMcp, { name: "modelVoyage", type: "stdio", command: profiles.t3.command, args: ["mcp", "--stdio"] });
   pass("--cli profiles matches clients/profiles.ts shapes for T3, VS Code");
 
+  const bridgeHome = path.join(tmpRoot, "coding-bridge");
+  fs.mkdirSync(bridgeHome);
+  const missingBridge = await run(launcherPath, ["--cli", "coding-profile"], { home, envExtra: { TEAM_CLIENT_DIR: bridgeHome } });
+  assert.notEqual(missingBridge.status, 0);
+  assert.match(outputOf(missingBridge), /Coding bridge not installed/);
+  for (const f of ["agent-team.mjs", "bridge.json", "bridge.private"]) fs.writeFileSync(path.join(bridgeHome, f), "fixture");
+  const codingProfile = await run(launcherPath, ["--cli", "coding-profile"], { home, envExtra: { TEAM_CLIENT_DIR: bridgeHome } });
+  assert.equal(codingProfile.status, 0, outputOf(codingProfile));
+  assert.match(codingProfile.stdout, /AI Operations/);
+  assert.match(codingProfile.stdout, /agent-team\.mjs/);
+  assert.match(codingProfile.stdout, /"acp"/);
+  assert.doesNotMatch(codingProfile.stdout, /fixture/);
+  pass("coding profile requires an installed separate bridge and does not expose its secret");
+
   // VS Code CLI: unavailable and explicit fake CLI invocation.
   const unavailable = await run(launcherPath, ["--cli", "vscode-add"], { home });
   assert.equal(unavailable.status, 2, outputOf(unavailable));
@@ -434,6 +450,7 @@ async function main() {
   assert.equal(mInit.result.protocolVersion, "2025-06-18");
   assert.equal(mInit.result.serverInfo.name, "modelvoyage");
   assert.ok(mInit.result.capabilities && mInit.result.capabilities.tools);
+  assert.match(mInit.result.instructions, /AI Operations/);
   mcp.notify("notifications/initialized", {});
   const mList = await mcp.request("tools/list", {});
   assert.ok(mList.result, JSON.stringify(mList));
@@ -546,6 +563,7 @@ async function main() {
   assert.equal(sInfo.sessionId, sessionId);
   assert.equal(sInfo.cwd, home);
   assert.equal(typeof sInfo.title, "string");
+  assert.match(sInfo.title, /AI Operations/);
   assert.ok(!Number.isNaN(Date.parse(sInfo.updatedAt)));
   pass("ACP session/new and session/list return the created session");
 
@@ -565,6 +583,7 @@ async function main() {
   assert.match(statusText, /Daily quota: 2 used of 50/);
   assert.match(statusText, /synthetic-host/);
   assert.match(statusText, /read-only/i);
+  assert.match(statusText, /AI Operations/);
   assert.equal(statusText.includes(TEST_KEY), false);
   assert.deepEqual(hits.map((h) => h.url).sort(), ["/api/v1/me", "/api/v1/voyage"]);
   assert.ok(hits.every((h) => h.method === "GET" && h.authorization === "Bearer " + TEST_KEY));

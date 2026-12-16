@@ -251,3 +251,41 @@
 .fleet-live dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:.8rem}
 .fleet-live dt,.fleet-live small{font-size:.82rem;opacity:.78}
 .fleet-live dd{margin:0;font-variant-numeric:tabular-nums;font-weight:600}
+
+/* Server readings are grouped by host and separated by rules. */
+.mv-hosts { display:block; }
+.mv-hosts > article { border:0; border-top:1px solid var(--rule); border-radius:0; box-shadow:none; padding:20px 0; }
+.mv-environment { max-width:320px; }
+.mv-unavailable { border-top:2px solid var(--ink); border-bottom:1px solid var(--rule); padding:16px 0; }
+.mv-unavailable p { color:var(--sub); margin:6px 0 12px; }
+.mv-unavailable-row { display:flex; flex-wrap:wrap; gap:8px 24px; padding:10px 0; border-top:1px solid var(--rule); }
+.mv-unavailable-row strong { min-width:12rem; }
+
+/* Operational overview: comparison follows each host's own reading time. */
+.ops-host-table { background:#fff; padding:20px 24px; border-top:2px solid #1B2A4A; color:#1B2A4A; }
+.ops-section-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; }
+.ops-section-head h2 { font-size:1.15rem; }
+.ops-section-head p,.ops-table-note { color:#1B2A4A; font-size:.85rem; margin-top:4px; }
+.ops-host-table table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+.ops-host-table th,.ops-host-table td { padding:11px 9px; border-bottom:1px solid #A9C4F5; background:transparent; }
+.ops-host-table thead th { position:static; font-size:.8rem; color:#1B2A4A; border-bottom:1px solid #1B2A4A; }
+.ops-host-table th:first-child { text-align:left; }
+.ops-host-table th:nth-child(n+3):nth-child(-n+5),.ops-host-table td:nth-child(n+3):nth-child(-n+5) { text-align:right; }
+.ops-host-table th small { display:block; font-weight:400; color:#1B2A4A; }
+.ops-table-note { margin-top:12px; }
+.voyage .badge { color:#1B2A4A; background:#F4F6FB; }
+.voyage .badge.ok { color:#1B2A4A; background:#A9C4F5; }
+.voyage .badge.bad,.voyage .mv-notice { color:#1B2A4A; background:#F2B84B; border-color:#F2B84B; }
+.voyage .mv-model .mv-readings { border-radius:0; background:#F4F6FB; }
+.voyage .mv-detail,.voyage .mv-table { border-radius:0; box-shadow:none; }
+.voyage .mv-detail .mv-history { background:#F4F6FB; fill:#3B6FD9; }
+.voyage meter::-webkit-meter-optimum-value { background:#3B6FD9; }
+@media(max-width:680px) {
+ .ops-host-table { padding:16px 14px; }
+ .ops-host-table thead { display:none; }
+ .ops-host-table table,.ops-host-table tbody,.ops-host-table tr { display:block; }
+ .ops-host-table tr { padding:10px 0; border-bottom:1px solid #A9C4F5; }
+ .ops-host-table th,.ops-host-table td { display:flex; justify-content:space-between; text-align:right !important; gap:14px; border:0; padding:4px 0; }
+ .ops-host-table th:first-child { display:block; text-align:left !important; }
+ .ops-host-table td::before { content:attr(data-label); text-align:left; font-weight:600; }
+}

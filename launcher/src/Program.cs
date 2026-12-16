@@ -33,8 +33,8 @@ namespace ModelVoyage
                     try
                     {
                         MessageBox.Show(
-                            "ModelVoyage could not open the setup window. Run install.exe --cli for the console version.",
-                            "ModelVoyage for Windows",
+                            "Agent Team Launcher could not open the setup window. Run install.exe --cli for the console version.",
+                            "Agent Team Launcher",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Error);
                     }

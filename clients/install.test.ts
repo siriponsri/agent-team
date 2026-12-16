@@ -24,6 +24,8 @@ test("private stable launcher, credential replacement, rollback and removal", (t
       }).toString(),
     );
   const info = call("install");
+  const t3 = JSON.parse(execFileSync(process.execPath, ["clients/install.ts", "profile", "t3"], { env, stdio: "pipe" }).toString());
+  assert.deepEqual(t3, { command: process.execPath, args: [info.launch, "acp"] });
   for (const f of ["agent-team.mjs", "bridge.json"])
     assert.ok(
       !readFileSync(join(root, f), "utf8").includes(env.TEAM_JOB_TOKEN),

@@ -1,24 +1,24 @@
 .pa {
-  --pa-paper: #f7f5ef;
-  --pa-surface: #fffdf8;
-  --pa-well: #efede5;
-  --pa-ink: #15201b;
-  --pa-sub: #5c6761;
-  --pa-rule: #dcd9cf;
-  --pa-rule-strong: #b8b6ab;
-  --pa-accent: #0d5c47;
-  --pa-accent-strong: #084536;
-  --pa-accent-soft: #e4eee9;
-  --pa-accent-ink: #0a4939;
-  --pa-alert: #9d3523;
-  --pa-alert-strong: #7c2819;
-  --pa-alert-soft: #f7e6e1;
-  --pa-warn: #7a5510;
-  --pa-ok: #0b684f;
-  --pa-dark: #14231d;
-  --pa-dark-2: #1d3028;
-  --pa-on-dark: #f5f2e8;
-  --pa-on-dark-sub: #c2ccc5;
+  --pa-paper: #F4F6FB;
+  --pa-surface: #F4F6FB;
+  --pa-well: #E4EBFA;
+  --pa-ink: #1B2A4A;
+  --pa-sub: #495D80;
+  --pa-rule: #A9C4F5;
+  --pa-rule-strong: #A9C4F5;
+  --pa-accent: #1B2A4A;
+  --pa-accent-strong: #1B2A4A;
+  --pa-accent-soft: #E4EBFA;
+  --pa-accent-ink: #1B2A4A;
+  --pa-alert: #1B2A4A;
+  --pa-alert-strong: #1B2A4A;
+  --pa-alert-soft: #F2B84B;
+  --pa-warn: #1B2A4A;
+  --pa-ok: #1B2A4A;
+  --pa-dark: #1B2A4A;
+  --pa-dark-2: #1B2A4A;
+  --pa-on-dark: #F4F6FB;
+  --pa-on-dark-sub: #A9C4F5;
   --pa-radius: 4px;
 
   position: relative;
@@ -272,7 +272,7 @@
   height: 6px;
   margin-bottom: 11px;
   overflow: hidden;
-  background: #d9d6cc;
+  background: #A9C4F5;
   border-radius: 2px;
 }
 
@@ -415,13 +415,13 @@
 }
 
 .pa .pa-btn--primary {
-  color: #fdfbf5;
+  color: #F4F6FB;
   background: var(--pa-accent);
   border-color: var(--pa-accent);
 }
 
 .pa .pa-btn--primary:hover {
-  color: #fdfbf5;
+  color: #F4F6FB;
   background: var(--pa-accent-strong);
   border-color: var(--pa-accent-strong);
 }
@@ -432,13 +432,13 @@
 }
 
 .pa .pa-btn--danger {
-  color: #fffaf4;
+  color: #F4F6FB;
   background: var(--pa-alert);
   border-color: var(--pa-alert);
 }
 
 .pa .pa-btn--danger:hover {
-  color: #fffaf4;
+  color: #F4F6FB;
   background: var(--pa-alert-strong);
   border-color: var(--pa-alert-strong);
 }
@@ -1894,4 +1894,7 @@
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+@media (max-width: 480px) {
+  .pa-tabs { flex-wrap: wrap; overflow: visible; }
 }

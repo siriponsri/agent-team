@@ -65,7 +65,7 @@ function Brand() {
         <path stroke="#175ee6" strokeWidth="2.6" d="M9 19L14 13L21 19L31 6" />
         <path fill="#175ee6" d="M26 4H34V12Z" />
       </svg>
-      ModelVoyage
+      AI Operations
     </span>
   );
 }

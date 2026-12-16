@@ -44,10 +44,10 @@ namespace ModelVoyage
             }
             catch (MvException ex)
             {
-                return "ModelVoyage status unavailable: " + ex.Message + "\n\n" + ReadOnlyNote;
+                return "AI Operations status unavailable: " + ex.Message + "\n\n" + ReadOnlyNote;
             }
             StringBuilder sb = new StringBuilder();
-            sb.Append("ModelVoyage read-only status\n\n");
+            sb.Append("AI Operations read-only status\n\n");
             sb.Append(AccountSummary(me.Data));
             sb.Append('\n');
             try

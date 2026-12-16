@@ -44,4 +44,4 @@ The extension browser harness in `web/lab-e2e.ts` runs within the same disposabl
 
 ## Read-only test results
 
-Open ModelVoyage and select Find test results, or bookmark `#receipts`. See the [Thai Windows walkthrough and optional Opensky plan](../docs/OPENSKY_HANDOFF_TH.md).
+Open AI Operations and select Find test results, or bookmark `#receipts`. See the [Thai Windows walkthrough and optional Opensky plan](../docs/OPENSKY_HANDOFF_TH.md).

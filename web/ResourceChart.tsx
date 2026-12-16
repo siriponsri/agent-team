@@ -10,7 +10,7 @@ const clock = (time: number, seconds = true) =>
     minute: "2-digit",
     second: seconds ? "2-digit" : undefined,
   });
-const palette = { gpu: "#1a64ef", cpu: "#0aafa9" };
+const palette = { gpu: "#3B6FD9", cpu: "#1B2A4A" };
 type Reading = { at: number; gpu?: number; cpu?: number; x: number };
 function trace(points: Reading[], key: "gpu" | "cpu", id: string) {
   // Separate gaps from zero utilization and leave missing intervals unpainted.
@@ -55,6 +55,7 @@ function trace(points: Reading[], key: "gpu" | "cpu", id: string) {
               strokeWidth="2"
               fill="none"
               strokeLinejoin="round"
+              strokeDasharray={key === "cpu" ? "5 3" : undefined}
               vectorEffect="non-scaling-stroke"
             />
           </g>
@@ -133,7 +134,7 @@ export default function ResourceChart({
           (total % 60) +
           t(" วิ.", " s")
         : total + t(" วิ.", " s");
-  const title = t("การใช้งานทรัพยากร", "Resource usage");
+  const title = "Resource usage";
   const hasMetrics = points.some((p) => p.cpu != null || p.gpu != null);
   const ticks = span > 360000 ? 6 : span > 18000 ? 4 : 2;
   return (
@@ -316,7 +317,7 @@ export default function ResourceChart({
                   ))
                 ) : (
                   <span>
-                    {clock(start)} · {t("รอค่าถัดไป", "Awaiting next sample")}
+                    {clock(start)} {t("รอค่าถัดไป", "Awaiting next sample")}
                   </span>
                 )}
               </div>
@@ -330,7 +331,7 @@ export default function ResourceChart({
           <small>
             {host?.name}{" "}
             {devices.length > 0 &&
-              " · " +
+              " " +
                 devices.length +
                 t(" ใบ", devices.length === 1 ? " GPU" : " GPUs")}
           </small>
@@ -351,7 +352,7 @@ export default function ResourceChart({
             <div className="rc-line">
               <b title={g.uuid}>
                 GPU {zeroBased ? i : String(i + 1).padStart(2, "0")}
-                {!same && " · " + g.name}
+                {!same && " " + g.name}
               </b>
               <strong>{fmt(g.util)}</strong>
             </div>

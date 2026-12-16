@@ -9,7 +9,7 @@ namespace ModelVoyage
     public static class AcpAgent
     {
         private const int MaxLineBytes = 1024 * 1024;
-        private const string SessionTitle = "ModelVoyage read-only status";
+        private const string SessionTitle = "AI Operations read-only status";
         private static readonly Dictionary<string, AcpSession> Sessions = new Dictionary<string, AcpSession>(StringComparer.Ordinal);
         // Thai status phrases, escaped so the source stays ASCII.
         private static readonly string[] StatusPhrases = new string[]
@@ -19,8 +19,8 @@ namespace ModelVoyage
             "\u0e2a\u0e16\u0e32\u0e19\u0e30",
             "\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a\u0e2a\u0e16\u0e32\u0e19\u0e30"
         };
-        private const string HelpText = "I can only report read-only ModelVoyage status. Send /status to read your account and fleet status.\n\n" + StatusText.ReadOnlyNote;
-        private const string StatusUnavailablePrefix = "ModelVoyage status unavailable: ";
+        private const string HelpText = "I can only report read-only AI Operations status. Send /status to read your account and fleet status.\n\n" + StatusText.ReadOnlyNote;
+        private const string StatusUnavailablePrefix = "AI Operations status unavailable: ";
 
         private sealed class AcpSession
         {

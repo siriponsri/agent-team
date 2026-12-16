@@ -23,6 +23,8 @@ namespace ModelVoyage
                         return Test();
                     case "profiles":
                         return ShowProfiles();
+                    case "coding-profile":
+                        return CodingProfile();
                     case "vscode-add":
                         return VsCodeAdd();
                     case "remove":
@@ -48,7 +50,7 @@ namespace ModelVoyage
 
         public static void PrintHelp()
         {
-            Console.WriteLine("ModelVoyage for Windows " + Store.LauncherVersion);
+            Console.WriteLine("Agent Team Launcher " + Store.LauncherVersion);
             Console.WriteLine("Read-only portal status for T3 Code and VS Code. No coding agent or model access.");
             Console.WriteLine();
             Console.WriteLine("Usage:");
@@ -58,6 +60,7 @@ namespace ModelVoyage
             Console.WriteLine("  install.exe --cli status    Show saved configuration state");
             Console.WriteLine("  install.exe --cli test      Check the saved connection (uses the daily quota)");
             Console.WriteLine("  install.exe --cli profiles  Print T3 Code and VS Code values as JSON");
+            Console.WriteLine("  install.exe --cli coding-profile  Show the separately installed coding bridge");
             Console.WriteLine("  install.exe --cli vscode-add  Explicitly run VS Code CLI --add-mcp");
             Console.WriteLine("  install.exe --cli remove    Remove saved settings and the DPAPI-protected key");
             Console.WriteLine("  install.exe --version");
@@ -76,7 +79,7 @@ namespace ModelVoyage
             try { existing = store.LoadConfig(); }
             catch (MvException) { existing = null; }
 
-            Console.WriteLine("ModelVoyage for Windows setup");
+            Console.WriteLine("Agent Team Launcher setup");
             Console.WriteLine("Read-only status. No coding agent, job submission or model access.");
             Console.WriteLine();
 
@@ -155,7 +158,7 @@ namespace ModelVoyage
             Console.WriteLine("Settings: " + store.ConfigPath);
             Console.WriteLine("API key: stored with Windows DPAPI (CurrentUser).");
             Console.WriteLine();
-            Console.WriteLine("T3 Code Local ACP command values:");
+            Console.WriteLine("T3 Code read-only status ACP command values:");
             Console.WriteLine("  Executable: " + store.LauncherPath);
             Console.WriteLine("  Argument: acp");
             Console.WriteLine();
@@ -164,6 +167,13 @@ namespace ModelVoyage
             Console.WriteLine();
             Console.WriteLine();
             Console.WriteLine("No client configuration was edited. Use --cli vscode-add or copy values with --cli profiles.");
+            return 0;
+        }
+
+        private static int CodingProfile()
+        {
+            Console.WriteLine(Json.Pretty(Profiles.CodingBridge()));
+            Console.WriteLine("Requires Node on PATH. Verify the bridge against the intended service before use.");
             return 0;
         }
 
@@ -198,7 +208,7 @@ namespace ModelVoyage
         {
             Store store = new Store();
             LauncherConfig cfg = store.LoadConfig();
-            if (cfg == null) throw new MvException("ModelVoyage is not configured for this Windows user. Run install.exe --cli first.");
+            if (cfg == null) throw new MvException("Agent Team Launcher is not configured for this Windows user. Run install.exe --cli first.");
             ApiResult me;
             ApiResult voyage;
             try
@@ -223,7 +233,7 @@ namespace ModelVoyage
         {
             Store store = new Store();
             LauncherConfig cfg = store.LoadConfig();
-            if (cfg == null) throw new MvException("ModelVoyage is not configured for this Windows user. Run install.exe first.");
+            if (cfg == null) throw new MvException("Agent Team Launcher is not configured for this Windows user. Run install.exe first.");
             Console.WriteLine(Json.Pretty(Profiles.Build(store.LauncherPath)));
             return 0;
         }
@@ -232,7 +242,7 @@ namespace ModelVoyage
         {
             Store store = new Store();
             LauncherConfig cfg = store.LoadConfig();
-            if (cfg == null) throw new MvException("ModelVoyage is not configured for this Windows user. Run install.exe first.");
+            if (cfg == null) throw new MvException("Agent Team Launcher is not configured for this Windows user. Run install.exe first.");
             ExternalRunResult result = VsCodeCli.AddMcp(store.LauncherPath);
             if (!string.IsNullOrEmpty(result.Output)) Console.WriteLine(result.Output);
             if (!result.Found)

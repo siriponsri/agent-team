@@ -38,6 +38,7 @@ namespace ModelVoyage
         private FlatButton _copyT3ArgButton;
         private FlatButton _copyVscodeButton;
         private FlatButton _addVscodeButton;
+        private FlatButton _codingButton;
 
         private Font _titleFont;
         private Font _subtitleFont;
@@ -53,7 +54,7 @@ namespace ModelVoyage
         public Gui()
         {
             _store = new Store();
-            Text = "ModelVoyage for Windows";
+            Text = "Agent Team Launcher";
             AutoScaleMode = AutoScaleMode.None;
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -148,6 +149,13 @@ namespace ModelVoyage
             _copyT3ArgButton.Click += delegate { CopyValue("T3 Code argument", "acp"); };
             Controls.Add(_copyT3ArgButton);
 
+            _codingButton = MakeButton("Copy coding profile", false);
+            _codingButton.Click += delegate {
+                try { CopyValue("AI Operations coding profile", Json.Pretty(Profiles.CodingBridge())); }
+                catch (MvException ex) { MessageBox.Show(ex.Message, "Coding bridge", MessageBoxButtons.OK, MessageBoxIcon.Information); }
+            };
+            Controls.Add(_codingButton);
+
             _copyVscodeButton = MakeButton("Copy JSON", false);
             _copyVscodeButton.Click += delegate { CopyValue("VS Code MCP fragment", Json.Stringify(Profiles.Build(_store.LauncherPath)["vscode"])); };
             Controls.Add(_copyVscodeButton);
@@ -184,6 +192,7 @@ namespace ModelVoyage
             _installButton.Bounds = new Rectangle(S(290), S(320), S(118), S(36));
             _copyT3ExeButton.Bounds = new Rectangle(S(812), S(232), S(52), S(26));
             _copyT3ArgButton.Bounds = new Rectangle(S(812), S(272), S(52), S(26));
+            _codingButton.Bounds = new Rectangle(S(440), S(484), S(190), S(32));
             _copyVscodeButton.Bounds = new Rectangle(S(440), S(376), S(132), S(32));
             _addVscodeButton.Bounds = new Rectangle(S(580), S(376), S(184), S(32));
             _copyT3ExeButton.Font = new Font(_buttonFont.FontFamily, 8.25f);
@@ -193,6 +202,7 @@ namespace ModelVoyage
         private void UpdateControlStates()
         {
             bool ready = !_busy;
+            _codingButton.Enabled = ready;
             _testButton.Enabled = ready;
             _installButton.Enabled = ready;
             bool configured = _config != null && !_busy;
@@ -346,7 +356,7 @@ namespace ModelVoyage
             TextFormatFlags wrap = TextFormatFlags.Left | TextFormatFlags.Top | TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding;
 
             // Header
-            Draw(g, "ModelVoyage", _titleFont, Ink, 36, 20, 500, 42, left);
+            Draw(g, "Agent Team Launcher", _titleFont, Ink, 36, 20, 500, 42, left);
             Draw(g, "Read-only status from your team portal", _subtitleFont, Muted, 36, 64, 600, 22, left);
             Rule(g, 36, 98, 864, 98);
 
@@ -383,7 +393,7 @@ namespace ModelVoyage
             Draw(g, "Copy the values into your own client.", _hintFont, Muted, 440, 142, 424, 16, left);
             Draw(g, "No client configuration is changed silently.", _hintFont, Muted, 440, 157, 424, 16, left);
 
-            Draw(g, "T3 Code", _bodyFont, Ink, 440, 186, 424, 20, left);
+            Draw(g, "T3 Code read-only status", _bodyFont, Ink, 440, 186, 424, 20, left);
             Draw(g, "Local ACP command values", _hintFont, Muted, 440, 206, 424, 16, left);
             Draw(g, "Executable", _hintFont, Muted, 440, 228, 360, 16, left);
             Draw(g, _store.LauncherPath, _monoFont, Ink, 440, 243, 360, 18, TextFormatFlags.Left | TextFormatFlags.Top | TextFormatFlags.SingleLine | TextFormatFlags.PathEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding);
@@ -399,6 +409,10 @@ namespace ModelVoyage
                 : "VS Code CLI not found. Copy the JSON, then use MCP: Open User Configuration.",
                 _hintFont, Muted, 440, 416, 424, 16, left);
             Rule(g, 440, 438, 864, 438);
+
+            Draw(g, "T3 Code coding bridge", _bodyFont, Ink, 440, 448, 424, 20, left);
+            Draw(g, "Requires a separately installed job bridge and Node on PATH.", _hintFont, Muted, 440, 466, 424, 16, left);
+            Draw(g, "Use AI Operations as the provider display name.", _hintFont, Muted, 440, 520, 424, 16, left);
 
 
             // Footer
