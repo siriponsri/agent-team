@@ -1,6 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+const catalogFile = "docs/research/QML_AGENT_PLATFORM_MODEL_AND_CAPABILITY_CATALOG_2026-12-13.json";
 const required = [
+  catalogFile,
   "control/server.ts",
   "control/realign.ts","control/lineage.ts","control/proof.ts","control/scope.ts","control/bridge.ts","gpu/visual.ts",
   "control/team.ts",
@@ -33,6 +35,14 @@ const required = [
   "pnpm-lock.yaml",
 ];
 for (const f of required) if (!existsSync(f)) throw Error("Missing " + f);
+const catalog = JSON.parse(readFileSync(catalogFile,"utf8"));
+for (const field of ["models","capability_packages"]) {
+  const entries = catalog[field];
+  if (!Array.isArray(entries) || !entries.length ||
+      entries.some(row => typeof row?.id !== "string" || !row.id.trim()) ||
+      new Set(entries.map(row=>row.id)).size !== entries.length)
+    throw Error("Invalid catalog section " + field);
+}
 if (process.arch !== "x64" || process.platform !== "linux")
   throw Error("QML image requires amd64 Linux");
 const files = readdirSync(".", { recursive: true, encoding: "utf8" }).filter(

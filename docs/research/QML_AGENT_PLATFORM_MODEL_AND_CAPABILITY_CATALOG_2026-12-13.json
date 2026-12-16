@@ -35,5 +35,177 @@
       "id": "qwen4-35b-a3b",
       "status": "NOT_RUN"
     }
+  ],
+  "capability_packages": [
+    {
+      "id": "superpowers-selected",
+      "source": "https://github.com/obra/superpowers",
+      "kind": "skill_modules",
+      "license": "MIT",
+      "placement": "qml_instructions_runner_execution",
+      "select": [
+        "writing-plans",
+        "systematic-debugging",
+        "verification-before-completion",
+        "requesting-code-review"
+      ],
+      "enabled": false,
+      "revision": null,
+      "digest": null,
+      "compatibility_status": "UNQUALIFIED",
+      "script_manifest": []
+    },
+    {
+      "id": "vercel-agent-skills",
+      "source": "https://github.com/vercel-labs/agent-skills",
+      "kind": "skill_modules",
+      "license": "MIT; retain artifact license",
+      "placement": "qml_instructions_runner_execution",
+      "select": [
+        "react-best-practices",
+        "web-design-guidelines"
+      ],
+      "enabled": false,
+      "revision": null,
+      "digest": null,
+      "compatibility_status": "UNQUALIFIED",
+      "script_manifest": []
+    },
+    {
+      "id": "anthropic-skills",
+      "source": "https://github.com/anthropics/skills",
+      "kind": "skill_modules",
+      "license": "Check each artifact; repository describes many as Apache-2.0",
+      "placement": "qml_instructions_runner_execution",
+      "select": [
+        "frontend-design",
+        "webapp-testing",
+        "mcp-builder"
+      ],
+      "enabled": false,
+      "revision": null,
+      "digest": null,
+      "compatibility_status": "UNQUALIFIED",
+      "script_manifest": []
+    },
+    {
+      "id": "supabase-agent-skills",
+      "source": "https://github.com/supabase/agent-skills",
+      "kind": "skill_modules",
+      "license": "MIT",
+      "placement": "qml_instructions_runner_or_selected_database",
+      "select": [
+        "supabase-postgres-best-practices"
+      ],
+      "enabled": false,
+      "revision": null,
+      "digest": null,
+      "compatibility_status": "UNQUALIFIED",
+      "script_manifest": []
+    },
+    {
+      "id": "playwright-cli",
+      "source": "https://github.com/microsoft/playwright-cli",
+      "kind": "browser_tool_and_skill",
+      "license": "Apache-2.0",
+      "placement": "selected_runner",
+      "select": [],
+      "enabled": false,
+      "revision": null,
+      "digest": null,
+      "compatibility_status": "UNQUALIFIED",
+      "script_manifest": []
+    },
+    {
+      "id": "playwright-mcp",
+      "source": "https://github.com/microsoft/playwright-mcp",
+      "kind": "browser_mcp",
+      "license": "Apache-2.0",
+      "placement": "selected_runner",
+      "select": [],
+      "enabled": false,
+      "revision": null,
+      "digest": null,
+      "compatibility_status": "UNQUALIFIED",
+      "script_manifest": []
+    },
+    {
+      "id": "agent-browser",
+      "source": "https://github.com/vercel-labs/agent-browser",
+      "kind": "browser_tool_and_skill",
+      "license": "Apache-2.0",
+      "placement": "selected_runner",
+      "select": [],
+      "enabled": false,
+      "revision": null,
+      "digest": null,
+      "compatibility_status": "UNQUALIFIED",
+      "script_manifest": []
+    },
+    {
+      "id": "serena",
+      "source": "https://github.com/oraios/serena",
+      "kind": "semantic_code_tools",
+      "license": "Application GPL-3.0-or-later; SolidLSP MIT",
+      "placement": "selected_runner",
+      "select": [],
+      "enabled": false,
+      "revision": null,
+      "digest": null,
+      "compatibility_status": "UNQUALIFIED",
+      "script_manifest": []
+    },
+    {
+      "id": "context7",
+      "source": "https://github.com/upstash/context7",
+      "kind": "documentation_connector",
+      "license": "MCP package MIT; supporting backend private",
+      "placement": "qml_with_external_documentation_service",
+      "select": [],
+      "enabled": false,
+      "revision": null,
+      "digest": null,
+      "compatibility_status": "UNQUALIFIED",
+      "script_manifest": []
+    },
+    {
+      "id": "github-mcp",
+      "source": "https://github.com/github/github-mcp-server",
+      "kind": "forge_connector",
+      "license": "MIT",
+      "placement": "qml_or_hosted_connector",
+      "select": [],
+      "enabled": false,
+      "revision": null,
+      "digest": null,
+      "compatibility_status": "UNQUALIFIED",
+      "script_manifest": []
+    },
+    {
+      "id": "gsd-core",
+      "source": "https://github.com/open-gsd/gsd-core",
+      "kind": "alternative_workflow_owner",
+      "license": "MIT",
+      "placement": "qml_with_runner_adaptation",
+      "select": [],
+      "enabled": false,
+      "revision": null,
+      "digest": null,
+      "compatibility_status": "UNQUALIFIED",
+      "script_manifest": []
+    },
+    {
+      "id": "bmad",
+      "source": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "kind": "alternative_workflow_owner",
+      "license": "MIT",
+      "placement": "qml_with_runner_adaptation",
+      "select": [],
+      "enabled": false,
+      "revision": null,
+      "digest": null,
+      "compatibility_status": "UNQUALIFIED",
+      "script_manifest": []
+    }
   ]
 }
