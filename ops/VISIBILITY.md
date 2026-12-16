@@ -15,3 +15,5 @@ Run both Python programs with the staging directory as their working directory u
 Use an authenticated private tunnel to this origin only. Require a team allowlist on the entire hostname before routing traffic. Disable caching for all paths. Never forward the controller, database or model listeners. Verify an unauthenticated browser cannot read either the page or the API. Verify an authorized member sees advancing timestamps. Confirm access survives logout and reboot before announcing availability. Withdraw only the dashboard route if checks fail.
 
 Run `python ops/test_voyage_projection.py` locally for process attribution, stale snapshots and route isolation.
+
+Run `python ops/verify_voyage_origin.py` on the origin host or through a trusted local SSH tunnel to the origin. It reads loopback only, checks the page and referenced assets, requires private no-store responses, verifies fresh advancing server samples, and checks that jobs and inventory routes are unavailable. It does not test external access policies, resource admission or inference. Run `python ops/test_verify_voyage_origin.py` for isolated fixture tests.
