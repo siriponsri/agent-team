@@ -27,3 +27,6 @@ secrets/
 backups/
 *.zip
 /web/live-dist/
+
+/web/portal-dist/
+/launcher/out/
