@@ -43,3 +43,7 @@ class Idle(unittest.TestCase):
   for change in [dict(Privileged=True),dict(Devices=['x']),dict(DeviceCgroupRules=['x']),dict(DeviceRequests=[]),dict(DeviceRequests=[dict(h['DeviceRequests'][0],DeviceIDs=['GPU-dr'])])]:
    with self.assertRaises(ValueError):f.idle_devices(self.s,dict(info,HostConfig=dict(h,**change)))
   with self.assertRaises(ValueError):f.idle_devices(self.s,dict(info,Config=dict(Env=['NVIDIA_VISIBLE_DEVICES=all'])))
+
+ def test_idle_expiry(self):
+  f.verify_projection(self.q,self.p,self.q['at']+3000)
+  with self.assertRaises(ValueError):f.verify_projection(self.q,self.p,self.q['at']+3001)

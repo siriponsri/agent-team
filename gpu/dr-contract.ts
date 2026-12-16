@@ -17,7 +17,7 @@ export function validateDr(x: any, c:Policy, now=Date.now()) {
   check([n,x.requests,x.errors,x.oom,x.queued,x.ready,x.running,x.unresolved].every(
     v=>Number.isSafeInteger(v)&&v>=0),"DR unknown counts");
   if(c.allowVerifiedIdle===true && n===0){
-    check(x.verifiedIdle===true && x.requests===0 && x.p95===null && x.errorRatePct===null &&
+    check(now-x.at<=3000 && x.verifiedIdle===true && x.requests===0 && x.p95===null && x.errorRatePct===null &&
       x.errors===0 && x.oom===0 && x.healthy===true && x.drain===false &&
       [x.queued,x.ready,x.running,x.unresolved].every(v=>v===0),"DR not idle");
     return {at:x.at,samples:0,windowMs:x.windowMs,p95:null,errors:0,oom:0,drain:false,

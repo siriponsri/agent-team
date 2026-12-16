@@ -28,3 +28,8 @@ for(const [k,v] of Object.entries({requests:1,successfulSamples:1,p95:0,queued:1
  test("idle blocks "+k,()=>assert.throws(()=>validateDr({...idle,[k]:v},allowed,500000)));
 for(const k of Object.keys(idle)) test("idle missing "+k,()=>assert.throws(()=>validateDr({...idle,[k]:undefined},allowed,500000)));
 test("idle option keeps busy minimum",()=>assert.throws(()=>validateDr({...x,requests:19,successfulSamples:19},allowed,500000)));
+
+test("verified idle expires after three seconds",()=>{
+ assert.equal(validateDr(idle,allowed,idle.at+3000).status,"verified-idle");
+ assert.throws(()=>validateDr(idle,allowed,idle.at+3001));
+});

@@ -274,7 +274,7 @@ def verify_projection(signal,policy,now):
     scope=policy['scope']
     require(signal['scope']==scope and all(type(scope[k]) is str and scope[k].strip()
         for k in ('source','kind','model','build','revision','uuid')),'DR identity')
-    require(type(signal['at']) is int and 0<=now-signal['at']<=min(10000,policy['maxAgeMs']),'DR expiry')
+    require(type(signal['at']) is int and 0<=now-signal['at']<=min(3000 if idle else 10000,policy['maxAgeMs']),'DR expiry')
     require(type(signal['samples']) is int and (idle or signal['samples']>=max(20,policy['minSamples']))
         and policy['windowMs']==300000,'DR coverage')
 
