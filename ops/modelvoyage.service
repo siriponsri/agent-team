@@ -1,0 +1,26 @@
+[Unit]
+Description=ModelVoyage read-only node observer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+SupplementaryGroups=video
+LoadCredential=voyage:/etc/modelvoyage/token
+EnvironmentFile=/etc/modelvoyage/node.conf
+ExecStart=/usr/bin/python3 -B /opt/modelvoyage/voyage.py --url ${ORIGIN} $PROBES
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+CapabilityBoundingSet=
+UMask=0077
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

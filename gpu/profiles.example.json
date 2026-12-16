@@ -1,0 +1,26 @@
+[
+  {
+    "id":"qa-trial",
+    "model":"qwen3.5-9b",
+    "enabled":false,
+    "mode":"shared",
+    "engine":"1e9833634c24256df310081363d95835989b54fe",
+    "image":null,
+    "manifest":null,
+    "template":null,
+    "parser":null,
+    "vision":false,
+    "context":8192,
+    "gpuLayers":null,
+    "cpuMoe":false,
+    "threads":4,
+    "ramPeak":null,
+    "ramReserve":null,
+    "maxPsi":null,
+    "maxQAms":null,
+    "concurrency":1,
+    "numa":null,
+    "devices":[{"uuid":null,"peak":null,"reserve":null,"ratio":1}],
+    "proof":{"sm70":false,"topology":false,"qa":false,"bandwidth":false,"tools":false,"recovery":false,"report":null}
+  }
+]

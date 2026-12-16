@@ -1,0 +1,19 @@
+name: agent-team-local
+services:
+  db:
+    image: postgres:17-bookworm@sha256:c7a16500f728a9c09731e772f228ee7a29615585e8019772f05b620522f62d03
+    environment:
+      POSTGRES_DB: agent
+      POSTGRES_USER: agent
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Use a random hex password}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - local_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "agent", "-d", "agent"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  local_db: {}

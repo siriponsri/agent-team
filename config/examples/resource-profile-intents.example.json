@@ -1,0 +1,62 @@
+{
+  "document_kind": "design_intent_not_runtime_configuration",
+  "measured_live_resources": null,
+  "model_policies": [
+    {
+      "id": "local-only",
+      "external_model_route_allowed": false
+    },
+    {
+      "id": "external-escalation",
+      "external_model_route_allowed": false,
+      "enable_condition": "explicit_configured_user_policy_data_route_and_budget"
+    }
+  ],
+  "allocation_profiles": [
+    {
+      "id": "qa-priority-shared",
+      "status": "UNQUALIFIED",
+      "requires": [
+        "live_per_gpu_headroom",
+        "measured_peak",
+        "qa_reserve"
+      ],
+      "generation_limit_proposed": 1
+    },
+    {
+      "id": "single-gpu-coding",
+      "status": "UNQUALIFIED",
+      "requires": [
+        "gpu_uuid_allocation",
+        "qualified_profile",
+        "context_concurrency_budget"
+      ]
+    },
+    {
+      "id": "two-gpu-large",
+      "status": "UNQUALIFIED",
+      "requires": [
+        "per_device_placement",
+        "topology",
+        "preserved_qa_budget"
+      ]
+    },
+    {
+      "id": "cpu-assisted",
+      "status": "UNQUALIFIED",
+      "requires": [
+        "MemAvailable",
+        "NUMA",
+        "bandwidth",
+        "qa_coexistence"
+      ]
+    }
+  ],
+  "fixture_profile": {
+    "id": "fixture-cpu",
+    "synthetic": true,
+    "claims_real_gpu_or_model_qualification": false
+  },
+  "note": "No historical free-memory number or file-size estimate becomes a live admission limit."
+}
+

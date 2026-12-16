@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:qml:agent-team:release:1",
+  "title": "release",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "release_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "manifest_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "state": {
+      "enum": [
+        "staged",
+        "canary",
+        "active",
+        "retired",
+        "revoked"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "component_digests": {
+      "type": "object",
+      "properties": {
+        "catalog": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "skills": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "workflow": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "role_prompts": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "retrieval_policy": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "model_policy_snapshot": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "catalog",
+        "skills",
+        "workflow",
+        "role_prompts",
+        "retrieval_policy",
+        "model_policy_snapshot"
+      ],
+      "additionalProperties": false
+    },
+    "evaluation_run_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+      },
+      "minItems": 0
+    },
+    "promotion_policy_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "promotion_decision_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "qualification_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "is_synthetic": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "release_id",
+    "project_id",
+    "manifest_digest",
+    "state",
+    "created_at",
+    "component_digests",
+    "evaluation_run_ids",
+    "promotion_policy_digest",
+    "promotion_decision_id",
+    "qualification_scope",
+    "is_synthetic"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "canary",
+              "active"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "promotion_decision_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          },
+          "evaluation_run_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            "minItems": 1
+          },
+          "qualification_scope": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

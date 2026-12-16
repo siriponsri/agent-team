@@ -1,0 +1,315 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "machine": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "candidate": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,63}$"
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,63}$"
+          },
+          "kind": {
+            "enum": [
+              "llama",
+              "medgemma",
+              "lens",
+              "comfy"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "observed",
+              "adopted",
+              "managed"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "pattern": "^([A-Za-z0-9@_.-]+[.]service|docker:[a-f0-9]{64})$"
+          },
+          "owner": {
+            "type": "string",
+            "pattern": "^.+$"
+          },
+          "endpoint": {
+            "type": "string",
+            "pattern": "^http://127[.]0[.]0[.]1:[1-9][0-9]{3,4}$"
+          },
+          "runtimeSha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "telemetry": {
+            "type": "string",
+            "pattern": "^/(etc|run|data)/[A-Za-z0-9_./-]+$"
+          },
+          "grants": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^.+$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "policy": {
+            "type": "string",
+            "pattern": "^.+$"
+          },
+          "artifactRef": {
+            "type": "string",
+            "pattern": "^.+$"
+          },
+          "model": {
+            "type": "object",
+            "properties": {
+              "alias": {
+                "type": "string",
+                "pattern": "^.+$"
+              },
+              "revision": {
+                "type": "string",
+                "pattern": "^.+$"
+              },
+              "license": {
+                "type": "string",
+                "pattern": "^.+$"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^/(etc|run|data)/[A-Za-z0-9_./-]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "templateSha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "ggufArchitecture": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,63}$"
+              },
+              "fileType": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "quantization": {
+                "type": "string",
+                "pattern": "^.+$"
+              },
+              "architecture": {
+                "type": "string",
+                "pattern": "^.+$"
+              },
+              "parser": {
+                "type": "string",
+                "pattern": "^.+$"
+              },
+              "context": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "concurrency": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "ramHeadroom": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "devices": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "uuid": {
+                      "type": "string",
+                      "pattern": "^GPU-[a-fA-F0-9-]+$"
+                    },
+                    "peak": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "reserve": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "required": [
+                    "uuid",
+                    "peak",
+                    "reserve"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "numa": {
+                "type": "string",
+                "pattern": "^.+$"
+              },
+              "offload": {
+                "type": "string",
+                "pattern": "^.+$"
+              },
+              "kv": {
+                "type": "string",
+                "pattern": "^.+$"
+              },
+              "kernel": {
+                "type": "string",
+                "pattern": "^.+$"
+              },
+              "totalParams": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "activeParams": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "shards": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/(etc|run|data)/[A-Za-z0-9_./-]+$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "alias",
+              "revision",
+              "license",
+              "path",
+              "sha256",
+              "templateSha256",
+              "ggufArchitecture",
+              "fileType",
+              "quantization",
+              "architecture",
+              "parser",
+              "context",
+              "concurrency",
+              "ramHeadroom",
+              "devices",
+              "numa",
+              "offload",
+              "kv",
+              "kernel",
+              "totalParams",
+              "activeParams"
+            ],
+            "additionalProperties": false
+          },
+          "tokenFile": {
+            "type": "string",
+            "pattern": "^/(etc|run|data)/[A-Za-z0-9_./-]+$"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "mode",
+          "unit",
+          "owner",
+          "endpoint",
+          "runtimeSha256",
+          "telemetry",
+          "grants",
+          "policy",
+          "artifactRef"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "qa": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^/(etc|run|data)/[A-Za-z0-9_./-]+$"
+        },
+        "ageMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^.+$"
+        },
+        "baseline": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxP95": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "degradationPct": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ramReserve": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "file",
+        "ageMs",
+        "source",
+        "baseline",
+        "samples",
+        "maxP95",
+        "degradationPct",
+        "ramReserve"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "machine",
+    "candidate",
+    "services",
+    "qa"
+  ],
+  "additionalProperties": false
+}

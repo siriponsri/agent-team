@@ -1,0 +1,6 @@
+{
+  "name": "@agent-team/control",
+  "private": true,
+  "type": "module",
+  "exports": "./server.ts"
+}

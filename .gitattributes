@@ -1,0 +1,5 @@
+# Preserve sealed bytes even on Windows checkouts using core.autocrlf.
+* -text
+*.png binary
+*.jpg binary
+*.webp binary

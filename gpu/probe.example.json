@@ -1,0 +1,38 @@
+{
+  "probe": {
+    "url": null,
+    "tokenFile": null,
+    "windowMs": null,
+    "minSamples": null,
+    "maxAgeMs": null,
+    "fields": {}
+  },
+  "profiles": [
+    {
+      "id": "coding-v1",
+      "model": "qwen3-coder-30b",
+      "mode": "single",
+      "parser": "llama.cpp-jinja",
+      "vision": false,
+      "context": 8192,
+      "gpuLayers": null,
+      "cpuMoe": false,
+      "threads": 4,
+      "ramPeak": null,
+      "ramReserve": null,
+      "maxPsi": null,
+      "concurrency": 1,
+      "numa": null,
+      "devices": [
+        {
+          "uuid": null,
+          "peak": null,
+          "reserve": null,
+          "ratio": 1
+        }
+      ],
+      "cpuSet": null,
+      "transitionMiB": null
+    }
+  ]
+}

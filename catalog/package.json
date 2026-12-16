@@ -1,0 +1,6 @@
+{
+  "name": "@agent-team/catalog",
+  "private": true,
+  "type": "module",
+  "exports": "./index.ts"
+}

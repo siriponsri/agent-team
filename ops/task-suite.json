@@ -1,0 +1,7 @@
+{
+ "version":1,"harness":"canonical private job API v1 / Pi / node --test","sampling":"provider configuration pinned by operator","expectedCost":"local only","status":"NOT_RUN",
+ "tasks":[
+ {"id":"sku","family":"normalization","split":"selection","goal":"Fix the exported function in index.mjs to trim strings and deduplicate case-insensitively while preserving first spelling and order. Do not change tests.","source":"export default xs=>xs","input":[" A ","a","b"],"expected":["A","b"],"hidden":[["x"," x "," Y","y"],["x","Y"]]},
+ {"id":"range","family":"interval","split":"holdout","goal":"Fix the exported function in index.mjs to return the inclusive overlap length of two integer intervals [start,end], zero for disjoint intervals. Do not change tests.","source":"export default xs=>0","input":[[1,3],[2,5]],"expected":2,"hidden":[[[2,4],[4,9]],1]}
+ ]
+}

@@ -1,0 +1,571 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:qml:agent-team:evaluation-run:1",
+  "title": "evaluation-run",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "evaluation_run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "purpose": {
+      "enum": [
+        "development",
+        "selection",
+        "locked_acceptance",
+        "canary",
+        "reproduction",
+        "iterative_oracle"
+      ]
+    },
+    "candidate_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "control_release_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "candidate_digest": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "dataset_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "split_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "evaluator_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "model_policy_snapshot_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "execution_state": {
+      "enum": [
+        "planned",
+        "running",
+        "cancelling",
+        "reconciling",
+        "completed",
+        "interrupted",
+        "cancelled",
+        "failed"
+      ]
+    },
+    "result": {
+      "enum": [
+        "NOT_RUN",
+        "PASS",
+        "FAIL",
+        "INCONCLUSIVE"
+      ]
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "enum": [
+            "fixture",
+            "work_linux",
+            "native_windows",
+            "wsl",
+            "actual_client",
+            "qml_gpu",
+            "qml_qa",
+            "external_training"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "versions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "is_synthetic": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "scope",
+        "label",
+        "versions",
+        "is_synthetic"
+      ],
+      "additionalProperties": false
+    },
+    "task_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_artifact_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "value",
+          "unit",
+          "source_artifact_id"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "evidence_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "artifact_id",
+          "path",
+          "sha256",
+          "bytes"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "effect_reconciliation": {
+      "type": "object",
+      "properties": {
+        "active_owned_operations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unknown_owned_operations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "leases_releasable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "active_owned_operations",
+        "unknown_owned_operations",
+        "leases_releasable"
+      ],
+      "additionalProperties": false
+    },
+    "is_synthetic": {
+      "type": "boolean"
+    },
+    "execution_manifest_digest": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "context_manifest_digest": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "target_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runner_capability_digest": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "executed_profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "model_profile_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "model_artifact_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "runtime_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "route_decision_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "model_profile_digest",
+          "model_artifact_digest",
+          "runtime_digest",
+          "route_decision_id"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "routing_decision_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+      },
+      "minItems": 0
+    },
+    "control_run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "evaluation_run_id",
+    "project_id",
+    "purpose",
+    "candidate_id",
+    "control_release_digest",
+    "candidate_digest",
+    "dataset_digest",
+    "split_digest",
+    "evaluator_digest",
+    "model_policy_snapshot_digest",
+    "execution_state",
+    "result",
+    "environment",
+    "task_count",
+    "metrics",
+    "evidence_artifacts",
+    "limitations",
+    "effect_reconciliation",
+    "is_synthetic",
+    "execution_manifest_digest",
+    "context_manifest_digest",
+    "target_id",
+    "runner_capability_digest",
+    "executed_profiles",
+    "routing_decision_ids",
+    "control_run_id"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "const": "PASS"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "execution_state": {
+            "const": "completed"
+          },
+          "evidence_artifacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "artifact_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "artifact_id",
+                "path",
+                "sha256",
+                "bytes"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "task_count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_state": {
+            "enum": [
+              "completed",
+              "interrupted",
+              "cancelled",
+              "failed"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "effect_reconciliation": {
+            "properties": {
+              "active_owned_operations": {
+                "const": 0
+              },
+              "unknown_owned_operations": {
+                "const": 0
+              },
+              "leases_releasable": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_state": {
+            "enum": [
+              "running",
+              "completed"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "execution_manifest_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "context_manifest_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "target_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          },
+          "runner_capability_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "executed_profiles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "model_profile_digest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "model_artifact_digest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "runtime_digest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "route_decision_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "model_profile_digest",
+                "model_artifact_digest",
+                "runtime_digest",
+                "route_decision_id"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "is_synthetic": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "environment": {
+            "properties": {
+              "is_synthetic": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "is_synthetic": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "environment": {
+            "properties": {
+              "is_synthetic": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "environment": {
+            "properties": {
+              "scope": {
+                "const": "fixture"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "is_synthetic": {
+            "const": true
+          }
+        }
+      }
+    }
+  ]
+}

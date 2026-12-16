@@ -1,0 +1,6 @@
+{
+  "name": "@agent-team/runner",
+  "private": true,
+  "type": "module",
+  "exports": "./index.ts"
+}

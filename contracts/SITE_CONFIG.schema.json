@@ -1,0 +1,290 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Site configuration; nulls require actual deployment preflight",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_kind": {
+      "enum": [
+        "SITE_CONFIG_TEMPLATE",
+        "SITE_CONFIG"
+      ]
+    },
+    "site_id": {
+      "const": "qml"
+    },
+    "ssh": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed_host_key_sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "enrollment_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "target",
+        "observed_host_key_sha256",
+        "enrollment_id"
+      ]
+    },
+    "authorization_record": {
+      "type": "string",
+      "minLength": 1
+    },
+    "paths": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "durable_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "models_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cache_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "partial_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rebuildable_scratch_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "backup_destination": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "durable_root",
+        "models_root",
+        "cache_root",
+        "partial_root",
+        "rebuildable_scratch_root",
+        "backup_destination"
+      ]
+    },
+    "model_payload_policy": {
+      "const": "QML_ONLY"
+    },
+    "runtime_service_account": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "resource_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "const": "ALL_MEASURED_AUTHORIZED_CAPACITY"
+        },
+        "gpu_uuids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "cpu_affinity": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "numa_nodes": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "memory_budget_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "qa_priority": {
+          "const": true
+        },
+        "qa_budget_manifest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "qa_probe_config": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unrelated_workload_ownership_inventory": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "mode",
+        "gpu_uuids",
+        "cpu_affinity",
+        "numa_nodes",
+        "memory_budget_bytes",
+        "qa_priority",
+        "qa_budget_manifest",
+        "qa_probe_config",
+        "unrelated_workload_ownership_inventory"
+      ]
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "private_endpoint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "allowed_origins": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "tls_secret_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "private_endpoint",
+        "allowed_origins",
+        "tls_secret_ref"
+      ]
+    },
+    "secret_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "purpose",
+          "reference"
+        ]
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_tree_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "image_digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_acquisition_manifest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deployment_plan_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "source_tree_sha256",
+        "image_digest",
+        "model_acquisition_manifest",
+        "deployment_plan_sha256"
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "site_id",
+    "ssh",
+    "authorization_record",
+    "paths",
+    "model_payload_policy",
+    "runtime_service_account",
+    "resource_policy",
+    "network",
+    "secret_references",
+    "release",
+    "notes"
+  ]
+}

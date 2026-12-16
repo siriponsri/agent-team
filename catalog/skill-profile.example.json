@@ -1,0 +1,9 @@
+{
+ "license": "MIT",
+ "notice": "Copyright (c) 2026 Supabase. Retain the included license and verify against the selected commit.",
+ "roles": ["backend", "reviewer"],
+ "keywords": ["postgres","sql","database","ฐานข้อมูล"],
+ "os": ["linux","win32"],
+ "runtime": "text/markdown",
+ "artifacts": ["text/markdown"]
+}

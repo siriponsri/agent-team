@@ -1,0 +1,13 @@
+{
+ "enabled": false,
+ "external": false,
+ "catalog_digest": "sha256:REVIEW_ACTIVE_SNAPSHOT",
+ "manifest_digest": "sha256:REVIEW_PACKAGE_SUMMARY",
+ "package_digest": "sha256:REVIEW_PACKAGE",
+ "tools": ["echo"],
+ "command": "/absolute/path/to/node",
+ "executable_digest": "sha256:VERIFIED_EXECUTABLE",
+ "args": ["/absolute/path/to/server.js"],
+ "files": [{"path":"/absolute/path/to/server.js","sha256":"sha256:VERIFIED_MODULE"}],
+ "secrets": []
+}

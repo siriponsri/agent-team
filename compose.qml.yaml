@@ -1,0 +1,75 @@
+name: agent-team-qml
+services:
+  db:
+    image: postgres:17-bookworm@sha256:c7a16500f728a9c09731e772f228ee7a29615585e8019772f05b620522f62d03
+    user: "999:999"
+    environment:
+      POSTGRES_DB: agent
+      POSTGRES_USER: bootstrap
+      POSTGRES_PASSWORD: ${PG_BOOTSTRAP_PASSWORD:?Use an independent bootstrap password}
+      AGENT_DB_PASSWORD: ${POSTGRES_PASSWORD:?Use a random hex password}
+    networks: [storage]
+    volumes:
+      - ./ops/init-db.sql:/docker-entrypoint-initdb.d/10-agent.sql:ro
+      - /data/agent-team/state/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "agent", "-d", "agent"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    cpus: 1
+    restart: unless-stopped
+  control:
+    build:
+      context: .
+      dockerfile: ops/Dockerfile.control
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [storage, models, frontend]
+    ports:
+      - "127.0.0.1:4310:4310"
+    environment:
+      DATABASE_URL: postgresql://agent:${POSTGRES_PASSWORD:?Use a random hex password}@db:5432/agent
+      OWNER_TOKEN: ${OWNER_TOKEN:?Set backend owner credential}
+      TEAM_JOB_TOKEN: ${TEAM_JOB_TOKEN:-}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Set the private HTTPS origin}
+      HOST: 0.0.0.0
+      TEAM_MODE: qml
+      TEAM_RELEASE_SCOPE: coding
+      ORACLE_PUBLIC_KEY: ${ORACLE_PUBLIC_KEY:-}
+      TEAM_COMMAND_TIMEOUT_SECONDS: ${TEAM_COMMAND_TIMEOUT_SECONDS:-600}
+      PI_BUDGET_JSON: ${PI_BUDGET_JSON:-}
+      CATALOG_SCOPE: ${CATALOG_SCOPE:-}
+      TEAM_HOME: /state
+      PI_LOCAL_URL: http://inference:8080/v1
+      GPU_POLICY_FILE: /policy/profiles.json
+      GPU_REPORT_DIR: /policy/reports
+      GPU_TELEMETRY_FILE: "/monitor/live-{id}.json"
+    volumes:
+      - /data/agent-team/state/control:/state
+      - /data/agent-team/config:/policy:ro
+      - /data/agent-team/state/monitor:/monitor:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4310/api/v1/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+    read_only: true
+    tmpfs: ["/tmp:size=256m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    init: true
+    mem_limit: 2g
+    cpus: 2
+    restart: unless-stopped
+networks:
+  storage:
+    internal: true
+  models:
+    name: agent-team
+    internal: true
+  frontend: {}

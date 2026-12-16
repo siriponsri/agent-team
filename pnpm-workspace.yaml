@@ -1,0 +1,15 @@
+packages:
+  - control
+  - runner
+  - web
+  - catalog
+  - pi
+  - clients
+  - gpu
+minimumReleaseAge: 0
+allowBuilds:
+  esbuild: true
+  '@earendil-works/pi-coding-agent': false
+  '@embedded-postgres/linux-x64': true
+  '@embedded-postgres/windows-x64': true
+  protobufjs: false

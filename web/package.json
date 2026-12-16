@@ -1,0 +1,6 @@
+{
+  "name": "@agent-team/web",
+  "private": true,
+  "type": "module",
+  "exports": "./main.tsx"
+}

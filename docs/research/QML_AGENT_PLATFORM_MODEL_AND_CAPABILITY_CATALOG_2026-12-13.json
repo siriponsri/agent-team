@@ -1,0 +1,39 @@
+{
+  "models": [
+    {
+      "enabled": false,
+      "id": "qwen3-coder-30b",
+      "status": "NOT_RUN"
+    },
+    {
+      "enabled": false,
+      "id": "qwen3.8-27b",
+      "status": "NOT_RUN"
+    },
+    {
+      "enabled": false,
+      "id": "qwen3.5-9b",
+      "status": "NOT_RUN"
+    },
+    {
+      "enabled": false,
+      "id": "devstral-small-2-24b",
+      "status": "NOT_RUN"
+    },
+    {
+      "enabled": false,
+      "id": "sera-8b",
+      "status": "NOT_RUN"
+    },
+    {
+      "enabled": false,
+      "id": "qwen3-coder-next",
+      "status": "NOT_RUN"
+    },
+    {
+      "enabled": false,
+      "id": "qwen4-35b-a3b",
+      "status": "NOT_RUN"
+    }
+  ]
+}

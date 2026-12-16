@@ -1,0 +1,6 @@
+{
+  "name": "@agent-team/gpu",
+  "private": true,
+  "type": "module",
+  "exports": "./schedule.ts"
+}

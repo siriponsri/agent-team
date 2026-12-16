@@ -1,0 +1,130 @@
+{
+  "document_kind": "design_intent_not_runtime_configuration",
+  "roles": {
+    "main": {
+      "kind": "llm",
+      "model_alias": "main"
+    },
+    "planner": {
+      "kind": "llm",
+      "model_alias": "planner"
+    },
+    "frontend_executor": {
+      "kind": "llm",
+      "model_alias": "coder"
+    },
+    "backend_executor": {
+      "kind": "llm",
+      "model_alias": "coder"
+    },
+    "reviewer": {
+      "kind": "llm",
+      "model_alias": "reviewer"
+    },
+    "reporter": {
+      "kind": "deterministic_cpu",
+      "model_alias": null
+    }
+  },
+  "coordinator": {
+    "kind": "deterministic_cpu",
+    "owns": [
+      "state",
+      "dependencies",
+      "leases",
+      "admission",
+      "completion"
+    ]
+  },
+  "presets": [
+    {
+      "id": "full-stack-feature",
+      "roles": [
+        "main",
+        "planner",
+        "frontend_executor",
+        "backend_executor",
+        "reviewer",
+        "reporter"
+      ],
+      "requirements": [
+        "shared_interface_contract",
+        "isolated_worktrees_when_parallel",
+        "combined_tests",
+        "evidence_report"
+      ]
+    },
+    {
+      "id": "focused-repair",
+      "roles": [
+        "main",
+        "backend_executor",
+        "reviewer",
+        "reporter"
+      ],
+      "requirements": [
+        "select_executor_for_actual_code",
+        "reproduce_bug",
+        "bounded_patch",
+        "regression_test"
+      ]
+    },
+    {
+      "id": "review",
+      "roles": [
+        "main",
+        "reviewer",
+        "reporter"
+      ],
+      "requirements": [
+        "actual_diff",
+        "reproducible_findings",
+        "read_only_by_default"
+      ]
+    },
+    {
+      "id": "frontend",
+      "roles": [
+        "main",
+        "frontend_executor",
+        "reviewer",
+        "reporter"
+      ],
+      "requirements": [
+        "actual_ui_behavior",
+        "accessibility",
+        "browser_evidence"
+      ]
+    },
+    {
+      "id": "backend",
+      "roles": [
+        "main",
+        "backend_executor",
+        "reviewer",
+        "reporter"
+      ],
+      "requirements": [
+        "api_contract",
+        "authorization_validation",
+        "targeted_integration_tests"
+      ]
+    },
+    {
+      "id": "research-code",
+      "roles": [
+        "main",
+        "planner",
+        "backend_executor",
+        "reviewer",
+        "reporter"
+      ],
+      "requirements": [
+        "reproducible_environment",
+        "synthetic_or_authorized_fixtures",
+        "actual_result_provenance"
+      ]
+    }
+  ]
+}
+

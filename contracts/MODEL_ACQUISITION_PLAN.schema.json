@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resolved model metadata without model bytes",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_kind": {
+      "enum": [
+        "UNRESOLVED_TEMPLATE",
+        "RESOLVED_METADATA_PLAN"
+      ]
+    },
+    "site_id": {
+      "const": "qml"
+    },
+    "source_tree_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "state": {
+      "enum": [
+        "UNRESOLVED",
+        "METADATA_RESOLVED",
+        "DOWNLOADING_ON_QML",
+        "BYTES_VERIFIED_ON_QML",
+        "TARGET_QUALIFIED"
+      ]
+    },
+    "payload_policy": {
+      "const": "QML_ONLY"
+    },
+    "selected_model_profiles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "enum": [
+              "PRIMARY",
+              "FALLBACK",
+              "CHALLENGER",
+              "SIDECAR",
+              "ADAPTER",
+              "EMBEDDING",
+              "RERANKER"
+            ]
+          },
+          "repo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "immutable_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "filename": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resolved_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "metadata_evidence_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "license_review_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "runtime_family": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parser_family": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dependent_artifact_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "artifact_id",
+          "role",
+          "repo",
+          "immutable_revision",
+          "filename",
+          "resolved_url",
+          "bytes",
+          "sha256",
+          "metadata_evidence_ref",
+          "license_review_ref",
+          "runtime_family",
+          "parser_family",
+          "dependent_artifact_ids"
+        ]
+      }
+    },
+    "expected_total_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "weights_downloaded_in_work": {
+      "const": false
+    },
+    "runtime_qualified_in_work": {
+      "const": false
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "site_id",
+    "source_tree_sha256",
+    "state",
+    "payload_policy",
+    "selected_model_profiles",
+    "artifacts",
+    "expected_total_bytes",
+    "weights_downloaded_in_work",
+    "runtime_qualified_in_work",
+    "notes"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "record_kind": {
+            "const": "RESOLVED_METADATA_PLAN"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "selected_model_profiles": {
+            "minItems": 1
+          },
+          "artifacts": {
+            "minItems": 1
+          },
+          "expected_total_bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source_tree_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "state": {
+            "enum": [
+              "METADATA_RESOLVED",
+              "DOWNLOADING_ON_QML",
+              "BYTES_VERIFIED_ON_QML",
+              "TARGET_QUALIFIED"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

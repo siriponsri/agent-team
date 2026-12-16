@@ -1,0 +1,355 @@
+[
+  {
+    "id": "team-core",
+    "source": "agent-team/catalog/skills.ts",
+    "revision": "builtin-v1",
+    "license": "Private",
+    "notice": "Original project instructions. No redistribution license granted.",
+    "kind": "skill",
+    "placement": "qml",
+    "network": "none",
+    "roles": [
+      "main",
+      "planner",
+      "frontend",
+      "backend",
+      "reviewer",
+      "reporter"
+    ],
+    "os": [
+      "linux",
+      "win32",
+      "darwin"
+    ],
+    "runtime": "text/markdown",
+    "tools": [
+      "catalog.read"
+    ],
+    "artifacts": [
+      "text/markdown"
+    ],
+    "keywords": [],
+    "digest": "sha256:064a3cd9593534f2eb4d83e4c1ffad60254ba5bd7610f7ac3c340d4c69eac5cb",
+    "resources": [
+      {
+        "path": "SKILL.md",
+        "sha256": "sha256:70d0f73d534b3b635b2fec0e7f95790ca354a8fa0e42c6b8caab73392448e86e"
+      },
+      {
+        "path": "verification.md",
+        "sha256": "sha256:1fb8d3f45a870f3bfe0f49b8e8101fb375f60b49144dea0a4bfc26534a2add2f"
+      }
+    ],
+    "script_manifest": [],
+    "enabled": true,
+    "selected": true,
+    "compatibility_status": "BUILTIN",
+    "lifecycle": "ENABLED",
+    "qualification": null
+  },
+  {
+    "id": "backend-contract",
+    "source": "agent-team/catalog/skills.ts",
+    "revision": "builtin-v1",
+    "license": "Private",
+    "notice": "Original project instructions. No redistribution license granted.",
+    "kind": "skill",
+    "placement": "qml",
+    "network": "none",
+    "roles": [
+      "backend",
+      "planner"
+    ],
+    "os": [
+      "linux",
+      "win32",
+      "darwin"
+    ],
+    "runtime": "text/markdown",
+    "tools": [
+      "catalog.read"
+    ],
+    "artifacts": [
+      "text/markdown"
+    ],
+    "keywords": [
+      "backend",
+      "api",
+      "database",
+      "sql",
+      "ฐานข้อมูล"
+    ],
+    "digest": "sha256:2dface7de5fe7fb1e057d19dda8b9868a81590985bbffc6e2eea9fcb2e23deee",
+    "resources": [
+      {
+        "path": "SKILL.md",
+        "sha256": "sha256:718e90f43ccdbd05fc14e3a85e348be69967d90fc08a90c0e14aa232a93598bc"
+      }
+    ],
+    "script_manifest": [],
+    "enabled": true,
+    "selected": true,
+    "compatibility_status": "BUILTIN",
+    "lifecycle": "ENABLED",
+    "qualification": null
+  },
+  {
+    "id": "change-review",
+    "source": "agent-team/catalog/skills.ts",
+    "revision": "builtin-v1",
+    "license": "Private",
+    "notice": "Original project instructions. No redistribution license granted.",
+    "kind": "skill",
+    "placement": "qml",
+    "network": "none",
+    "roles": [
+      "reviewer"
+    ],
+    "os": [
+      "linux",
+      "win32",
+      "darwin"
+    ],
+    "runtime": "text/markdown",
+    "tools": [
+      "catalog.read"
+    ],
+    "artifacts": [
+      "text/markdown"
+    ],
+    "keywords": [],
+    "digest": "sha256:70b3b2a99156b9a7f3148b39af440a94d1e0239c707ae6e2d163eeb54b3a4630",
+    "resources": [
+      {
+        "path": "SKILL.md",
+        "sha256": "sha256:0d862c72b6b72d4d967104a425c73ca1808b230a805df27b0da861667b5c0d59"
+      }
+    ],
+    "script_manifest": [],
+    "enabled": true,
+    "selected": true,
+    "compatibility_status": "BUILTIN",
+    "lifecycle": "ENABLED",
+    "qualification": null
+  },
+  {
+    "id": "completion-evidence",
+    "source": "agent-team/catalog/skills.ts",
+    "revision": "builtin-v1",
+    "license": "Private",
+    "notice": "Original project instructions. No redistribution license granted.",
+    "kind": "skill",
+    "placement": "qml",
+    "network": "none",
+    "roles": [
+      "reporter",
+      "main"
+    ],
+    "os": [
+      "linux",
+      "win32",
+      "darwin"
+    ],
+    "runtime": "text/markdown",
+    "tools": [
+      "catalog.read"
+    ],
+    "artifacts": [
+      "text/markdown"
+    ],
+    "keywords": [],
+    "digest": "sha256:08b2f0ff4738c054a1eb271a7438eded181fdbf7bc44b42c79eb3ef28e8fb4c3",
+    "resources": [
+      {
+        "path": "SKILL.md",
+        "sha256": "sha256:f1e57569e579095c977bd90fcfaac3aa5428c2c68fc916c6f75dcabae04e8f90"
+      }
+    ],
+    "script_manifest": [],
+    "enabled": true,
+    "selected": true,
+    "compatibility_status": "BUILTIN",
+    "lifecycle": "ENABLED",
+    "qualification": null
+  },
+  {
+    "id": "superpowers-selected",
+    "source": "https://github.com/obra/superpowers",
+    "kind": "skill_modules",
+    "license": "MIT",
+    "placement": "qml_instructions_runner_execution",
+    "select": [
+      "writing-plans",
+      "systematic-debugging",
+      "verification-before-completion",
+      "requesting-code-review"
+    ],
+    "note": "Select modules; adapt mandatory workflow/approval defaults to agreed platform policy.",
+    "revision": null,
+    "digest": null,
+    "script_manifest": [],
+    "compatibility_status": "UNQUALIFIED",
+    "enabled": false
+  },
+  {
+    "id": "vercel-agent-skills",
+    "source": "https://github.com/vercel-labs/agent-skills",
+    "kind": "skill_modules",
+    "license": "MIT; retain artifact license",
+    "placement": "qml_instructions_runner_execution",
+    "select": [
+      "react-best-practices",
+      "web-design-guidelines"
+    ],
+    "revision": null,
+    "digest": null,
+    "script_manifest": [],
+    "compatibility_status": "UNQUALIFIED",
+    "enabled": false
+  },
+  {
+    "id": "anthropic-skills",
+    "source": "https://github.com/anthropics/skills",
+    "kind": "skill_modules",
+    "license": "Check each artifact; repository describes many as Apache-2.0",
+    "placement": "qml_instructions_runner_execution",
+    "select": [
+      "frontend-design",
+      "webapp-testing",
+      "mcp-builder"
+    ],
+    "note": "Reference implementations need harness/tool compatibility review.",
+    "revision": null,
+    "digest": null,
+    "script_manifest": [],
+    "compatibility_status": "UNQUALIFIED",
+    "enabled": false
+  },
+  {
+    "id": "supabase-agent-skills",
+    "source": "https://github.com/supabase/agent-skills",
+    "kind": "skill_modules",
+    "license": "MIT",
+    "placement": "qml_instructions_runner_or_selected_database",
+    "select": [
+      "supabase-postgres-best-practices"
+    ],
+    "revision": null,
+    "digest": null,
+    "script_manifest": [],
+    "compatibility_status": "UNQUALIFIED",
+    "enabled": false
+  },
+  {
+    "id": "playwright-cli",
+    "source": "https://github.com/microsoft/playwright-cli",
+    "kind": "browser_tool_and_skill",
+    "license": "Apache-2.0",
+    "placement": "selected_runner",
+    "select": [],
+    "note": "Primary browser interface candidate for coding. Requires browser access to the intended application.",
+    "revision": null,
+    "digest": null,
+    "script_manifest": [],
+    "compatibility_status": "UNQUALIFIED",
+    "enabled": false
+  },
+  {
+    "id": "playwright-mcp",
+    "source": "https://github.com/microsoft/playwright-mcp",
+    "kind": "browser_mcp",
+    "license": "Apache-2.0",
+    "placement": "selected_runner",
+    "select": [],
+    "note": "Alternative when richer persistent browser interaction is useful.",
+    "revision": null,
+    "digest": null,
+    "script_manifest": [],
+    "compatibility_status": "UNQUALIFIED",
+    "enabled": false
+  },
+  {
+    "id": "agent-browser",
+    "source": "https://github.com/vercel-labs/agent-browser",
+    "kind": "browser_tool_and_skill",
+    "license": "Apache-2.0",
+    "placement": "selected_runner",
+    "select": [],
+    "note": "Alternative browser interface; native Windows distribution documented.",
+    "revision": null,
+    "digest": null,
+    "script_manifest": [],
+    "compatibility_status": "UNQUALIFIED",
+    "enabled": false
+  },
+  {
+    "id": "serena",
+    "source": "https://github.com/oraios/serena",
+    "kind": "semantic_code_tools",
+    "license": "Application GPL-3.0-or-later; SolidLSP MIT",
+    "placement": "selected_runner",
+    "select": [],
+    "note": "Language servers must use the target's actual repository and toolchain.",
+    "revision": null,
+    "digest": null,
+    "script_manifest": [],
+    "compatibility_status": "UNQUALIFIED",
+    "enabled": false
+  },
+  {
+    "id": "context7",
+    "source": "https://github.com/upstash/context7",
+    "kind": "documentation_connector",
+    "license": "MCP package MIT; supporting backend private",
+    "placement": "qml_with_external_documentation_service",
+    "select": [],
+    "note": "Self-hosting its MCP package does not self-host the documentation backend.",
+    "revision": null,
+    "digest": null,
+    "script_manifest": [],
+    "compatibility_status": "UNQUALIFIED",
+    "enabled": false
+  },
+  {
+    "id": "github-mcp",
+    "source": "https://github.com/github/github-mcp-server",
+    "kind": "forge_connector",
+    "license": "MIT",
+    "placement": "qml_or_hosted_connector",
+    "select": [],
+    "note": "Issues/PRs/CI; not the notebook working-tree interface.",
+    "revision": null,
+    "digest": null,
+    "script_manifest": [],
+    "compatibility_status": "UNQUALIFIED",
+    "enabled": false
+  },
+  {
+    "id": "gsd-core",
+    "source": "https://github.com/open-gsd/gsd-core",
+    "kind": "alternative_workflow_owner",
+    "license": "MIT",
+    "placement": "qml_with_runner_adaptation",
+    "select": [],
+    "note": "Alternative ownership decision; do not automatically overlay the selected coordinator.",
+    "revision": null,
+    "digest": null,
+    "script_manifest": [],
+    "compatibility_status": "UNQUALIFIED",
+    "enabled": false
+  },
+  {
+    "id": "bmad",
+    "source": "https://github.com/bmad-code-org/BMAD-METHOD",
+    "kind": "alternative_workflow_owner",
+    "license": "MIT",
+    "placement": "qml_with_runner_adaptation",
+    "select": [],
+    "note": "Current documentation is v7. Alternative workflow owner, not an extra autonomous master.",
+    "revision": null,
+    "digest": null,
+    "script_manifest": [],
+    "compatibility_status": "UNQUALIFIED",
+    "enabled": false
+  }
+]

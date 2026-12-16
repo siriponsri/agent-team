@@ -1,0 +1,773 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qml.invalid/contracts/completion-ledger.v1.schema.json",
+  "title": "QML release declaration and evidence index; metadata validation is not application acceptance",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_kind": {
+      "enum": [
+        "UNEXECUTED_TEMPLATE",
+        "RELEASE_EVIDENCE",
+        "SYNTHETIC_DEMO"
+      ]
+    },
+    "release_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "selected_work_builder": {
+      "const": "Astra 6.3 Medium (user-selected UI label)"
+    },
+    "claimed_state": {
+      "enum": [
+        "IN_PROGRESS",
+        "IMPLEMENTATION_COMPLETE",
+        "SOFTWARE_ACCEPTED",
+        "DEPLOYMENT_READY",
+        "QML_OPERATIONAL_ACCEPTED",
+        "RELEASE_ENV_BLOCKED"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "manifest_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tree_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "git_commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "manifest_path",
+        "tree_sha256",
+        "git_commit"
+      ]
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 115,
+      "maxItems": 115,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-L][0-9]{2}$"
+          },
+          "implementation": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "NOT_STARTED",
+                  "IN_PROGRESS",
+                  "COMPLETE"
+                ]
+              },
+              "paths": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "status",
+              "paths"
+            ]
+          },
+          "work_verification": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "NOT_RUN",
+                  "PASS",
+                  "FAIL",
+                  "BLOCKED"
+                ]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "status",
+              "evidence_ids"
+            ]
+          },
+          "target_scopes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "category": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "applicable": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "decision_evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "category",
+                "applicable",
+                "reason",
+                "decision_evidence_ids"
+              ]
+            }
+          },
+          "target_probe_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "current_result": {
+            "enum": [
+              "NOT_RUN",
+              "PASS",
+              "FAIL"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "implementation",
+          "work_verification",
+          "target_scopes",
+          "target_probe_ids",
+          "current_result"
+        ]
+      }
+    },
+    "audit_findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "OPEN",
+              "IN_PROGRESS",
+              "FIXED_PENDING_VERIFICATION",
+              "CLOSED_VERIFIED",
+              "NOT_APPLICABLE_WITH_EVIDENCE"
+            ]
+          },
+          "closure_paths": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "closure_paths",
+          "evidence_ids",
+          "reason"
+        ]
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "SOFTWARE",
+              "TARGET",
+              "PACKAGING",
+              "REVIEW",
+              "CONFIG",
+              "ENVIRONMENT"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source_tree_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "result": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "NOT_RUN",
+              "BLOCKED"
+            ]
+          },
+          "command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "environment": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fixture": {
+            "type": "boolean"
+          },
+          "site_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "path",
+          "sha256",
+          "source_tree_sha256",
+          "result",
+          "command",
+          "environment",
+          "fixture",
+          "site_id",
+          "recorded_at"
+        ]
+      }
+    },
+    "target_probes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requirement_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "deferral_reason": {
+            "enum": [
+              "QML_LIVE_IDENTITY",
+              "QML_RUNTIME",
+              "QML_WEIGHT_BYTES",
+              "QML_MODEL_QUALITY",
+              "QML_RESOURCE_QA",
+              "NATIVE_OS_RUNNER",
+              "ACTUAL_CLIENT",
+              "QML_RECOVERY",
+              "QML_OPTIONAL_TRAINING",
+              "BUILD_ENGINE_UNAVAILABLE"
+            ]
+          },
+          "driver_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "enum": [
+                    "SITE_VALUE",
+                    "SECRET_REF",
+                    "QML_MEASUREMENT",
+                    "RELEASE_CONFIG"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "source",
+                "required"
+              ]
+            }
+          },
+          "expected_artifacts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "pass_rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "NOT_RUN",
+              "PASS",
+              "FAIL",
+              "BLOCKED"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "deferral_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "requirement_ids",
+          "category",
+          "deferral_reason",
+          "driver_path",
+          "inputs",
+          "expected_artifacts",
+          "pass_rule",
+          "status",
+          "evidence_ids",
+          "deferral_evidence_ids"
+        ]
+      }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "WG0": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "NOT_RUN",
+                "PASS",
+                "FAIL",
+                "BLOCKED"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "status",
+            "evidence_ids"
+          ]
+        },
+        "WG1": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "NOT_RUN",
+                "PASS",
+                "FAIL",
+                "BLOCKED"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "status",
+            "evidence_ids"
+          ]
+        },
+        "WG2": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "NOT_RUN",
+                "PASS",
+                "FAIL",
+                "BLOCKED"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "status",
+            "evidence_ids"
+          ]
+        },
+        "WG3": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "NOT_RUN",
+                "PASS",
+                "FAIL",
+                "BLOCKED"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "status",
+            "evidence_ids"
+          ]
+        },
+        "WG4": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "NOT_RUN",
+                "PASS",
+                "FAIL",
+                "BLOCKED"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "status",
+            "evidence_ids"
+          ]
+        },
+        "TG1": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "NOT_RUN",
+                "PASS",
+                "FAIL",
+                "BLOCKED"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "status",
+            "evidence_ids"
+          ]
+        },
+        "TG2": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "NOT_RUN",
+                "PASS",
+                "FAIL",
+                "BLOCKED"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "status",
+            "evidence_ids"
+          ]
+        },
+        "TG3": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "NOT_RUN",
+                "PASS",
+                "FAIL",
+                "BLOCKED"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "status",
+            "evidence_ids"
+          ]
+        }
+      },
+      "required": [
+        "WG0",
+        "WG1",
+        "WG2",
+        "WG3",
+        "WG4",
+        "TG1",
+        "TG2",
+        "TG3"
+      ]
+    },
+    "weight_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "real_payload_location": {
+          "const": "QML_ONLY"
+        },
+        "local_real_payload_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "scan": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "NOT_RUN",
+                "PASS",
+                "FAIL",
+                "BLOCKED"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "status",
+            "evidence_ids"
+          ]
+        }
+      },
+      "required": [
+        "real_payload_location",
+        "local_real_payload_count",
+        "scan"
+      ]
+    },
+    "open_work_items": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "pending_t3_development": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "unresolved_material_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "new_paper_requests": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "release_id",
+    "selected_work_builder",
+    "claimed_state",
+    "source",
+    "requirements",
+    "audit_findings",
+    "evidence",
+    "target_probes",
+    "gates",
+    "weight_policy",
+    "open_work_items",
+    "pending_t3_development",
+    "unresolved_material_questions",
+    "new_paper_requests",
+    "notes"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "@agent-team/pi",
+  "private": true,
+  "type": "module",
+  "exports": "./index.ts"
+}

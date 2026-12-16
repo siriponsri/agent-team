@@ -1,0 +1,31 @@
+user agent-team;
+daemon off;
+pid /run/agent-team-nginx.pid;
+error_log stderr warn;
+events {}
+http {
+    access_log off;
+    client_body_temp_path /var/lib/agent-team-nginx/client_body;
+    proxy_temp_path /var/lib/agent-team-nginx/proxy;
+    fastcgi_temp_path /var/lib/agent-team-nginx/fastcgi;
+    uwsgi_temp_path /var/lib/agent-team-nginx/uwsgi;
+    scgi_temp_path /var/lib/agent-team-nginx/scgi;
+
+    map $http_upgrade $connection_upgrade { default upgrade; '' close; }
+    server {
+        listen @LISTEN@ ssl;
+        ssl_certificate @TLS@/fullchain.pem;
+        ssl_certificate_key @TLS@/privkey.pem;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        location / {
+            proxy_pass http://127.0.0.1:4310;
+            proxy_http_version 1.1;
+            proxy_buffering off;
+            proxy_read_timeout 1h;
+            proxy_set_header Host $http_host;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection $connection_upgrade;
+            proxy_set_header X-Forwarded-Proto https;
+        }
+    }
+}

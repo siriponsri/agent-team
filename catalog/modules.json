@@ -1,0 +1,67 @@
+[
+  {
+    "repo": "obra/superpowers",
+    "path": "skills/requesting-code-review/SKILL.md",
+    "blob": "be75605981baf26ef0b1d450129894c8fbb92c52"
+  },
+  {
+    "repo": "obra/superpowers",
+    "path": "skills/writing-plans/SKILL.md",
+    "blob": "28c09bbf30026af83b23a6f51749f6cbbe65b7df"
+  },
+  {
+    "repo": "obra/superpowers",
+    "path": "skills/systematic-debugging/SKILL.md",
+    "blob": "49ac00f03e8d6cd4e5bcc231baab562530e0841d"
+  },
+  {
+    "repo": "obra/superpowers",
+    "path": "skills/verification-before-completion/SKILL.md",
+    "blob": "7d45333cc4a49c57a80df6c1fe2fa777a207afbc"
+  },
+  {
+    "repo": "vercel-labs/agent-skills",
+    "path": "skills/web-design-guidelines/SKILL.md",
+    "blob": "6e67f6e080d104973fe89a7903464c74d980edca"
+  },
+  {
+    "repo": "vercel-labs/agent-skills",
+    "path": "skills/react-best-practices/SKILL.md",
+    "blob": "f5a51b96071cb285913badc2376c2aa56d9124a7"
+  },
+  {
+    "repo": "anthropics/skills",
+    "path": "skills/webapp-testing/SKILL.md",
+    "blob": "4726215301db64a0cc4d41fc3219c61f37a30f4a"
+  },
+  {
+    "repo": "anthropics/skills",
+    "path": "skills/frontend-design/SKILL.md",
+    "blob": "a5333457c414d20d625f307df945842c0952ecc3"
+  },
+  {
+    "repo": "anthropics/skills",
+    "path": "skills/mcp-builder/SKILL.md",
+    "blob": "d61a9056202a0f8b2d064c896e62f415c45b1bf1"
+  },
+  {
+    "repo": "anthropics/skills",
+    "path": "skills/webapp-testing/LICENSE.txt",
+    "blob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9"
+  },
+  {
+    "repo": "anthropics/skills",
+    "path": "skills/mcp-builder/LICENSE.txt",
+    "blob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9"
+  },
+  {
+    "repo": "anthropics/skills",
+    "path": "skills/frontend-design/LICENSE.txt",
+    "blob": "f433b1a53f5b830a205fd2df78e2b34974656c7b"
+  },
+  {
+    "repo": "supabase/agent-skills",
+    "path": "skills/supabase-postgres-best-practices/SKILL.md",
+    "blob": "6400792389dfcc82c81953054e546bd72ebcd259"
+  }
+]

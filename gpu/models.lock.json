@@ -1,0 +1,172 @@
+[
+  {
+    "id": "qwen3-coder-30b",
+    "enabled": false,
+    "status": "UNQUALIFIED",
+    "base": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "baseRevision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+    "baseLicense": "apache-2.0",
+    "repo": "ggml-org/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+    "revision": "ef85c7f175f00be8af4e1de0c14e59ce7e5d0db3",
+    "license": "apache-2.0",
+    "quant": "Q4_K_M",
+    "files": [
+      {
+        "path": "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+        "bytes": 17988419552,
+        "sha256": "f6050b4da22869aa3fb9d94bb3314e9fc5a027d4741c1f97761c387d6b2b2335",
+        "vision": false
+      }
+    ]
+  },
+  {
+    "id": "qwen3.8-27b",
+    "enabled": false,
+    "status": "UNQUALIFIED",
+    "base": "Qwen/Qwen3.8-27B",
+    "baseRevision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+    "baseLicense": "apache-2.0",
+    "repo": "unsloth/Qwen3.8-27B-GGUF",
+    "revision": "4af51b3542f775b0a8e4b310bfb3f17e01c306c9",
+    "license": "apache-2.0",
+    "quant": "UD-Q4_K_M",
+    "files": [
+      {
+        "path": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+        "bytes": 16564259744,
+        "sha256": "1bce504dfecd84153666928a41d8a66706f0158d3a317bc5196b72819d7dc529",
+        "vision": false
+      },
+      {
+        "path": "mmproj-F16.gguf",
+        "bytes": 927607488,
+        "sha256": "cbb841a9ee0636b2ec172f5bb8df2ea8dfeb01e90fe7c6126581d662a0b4e43e",
+        "vision": true
+      }
+    ]
+  },
+  {
+    "id": "qwen3.5-9b",
+    "enabled": false,
+    "status": "UNQUALIFIED",
+    "base": "Qwen/Qwen3.5-9B",
+    "baseRevision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "baseLicense": "apache-2.0",
+    "repo": "unsloth/Qwen3.5-9B-GGUF",
+    "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+    "license": "apache-2.0",
+    "quant": "Q4_K_M",
+    "files": [
+      {
+        "path": "Qwen3.5-9B-Q4_K_M.gguf",
+        "bytes": 5680522464,
+        "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+        "vision": false
+      },
+      {
+        "path": "mmproj-F16.gguf",
+        "bytes": 918166080,
+        "sha256": "f70dc3509053962b0d0d3ee8a7eacebf5d60aa560cad78254ae8698516ae029f",
+        "vision": true
+      }
+    ]
+  },
+  {
+    "id": "devstral-small-2-24b",
+    "enabled": false,
+    "status": "UNQUALIFIED",
+    "base": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+    "baseRevision": "d9ff3a2e073c5593f4d4fef4513eb067e862839f",
+    "baseLicense": "apache-2.0",
+    "repo": "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF",
+    "revision": "6e458b8add42681bfd023de5eab93637694aaf82",
+    "license": "other",
+    "quant": "Q4_K_M",
+    "files": [
+      {
+        "path": "Devstral-Small-2-24B-Instruct-2512-Q4_K_M.gguf",
+        "bytes": 14334446752,
+        "sha256": "d14ba9edee1bb4c4996a726deb81e49ae81800a3216f0774634238c380aee496",
+        "vision": false
+      },
+      {
+        "path": "mmproj-F16.gguf",
+        "bytes": 878054048,
+        "sha256": "236bb4f0500620164917f26749cd402485b7d749034ea817c6a2d65253b126b9",
+        "vision": true
+      }
+    ]
+  },
+  {
+    "id": "sera-8b",
+    "enabled": false,
+    "status": "UNQUALIFIED",
+    "base": "allenai/SERA-8B",
+    "baseRevision": "0d632b1191a040f318874752b05417b8a0a99e24",
+    "baseLicense": "apache-2.0",
+    "repo": "bartowski/allenai_SERA-8B-GGUF",
+    "revision": "4c69384f86828c5f54a5ac3116450ecafdd099c8",
+    "license": "apache-2.0",
+    "quant": "Q4_K_M",
+    "files": [
+      {
+        "path": "allenai_SERA-8B-Q4_K_M.gguf",
+        "bytes": 5027783840,
+        "sha256": "3df33df4dc90d1dd69ce99b182cfab056b43e87a4f8186b98e247859e124dfda",
+        "vision": false
+      }
+    ]
+  },
+  {
+    "id": "qwen3-coder-next",
+    "enabled": false,
+    "status": "UNQUALIFIED",
+    "base": "Qwen/Qwen3-Coder-Next",
+    "baseRevision": "a7fbcb5c0e12d62a448eaa0e260346bf5dcc0feb",
+    "baseLicense": "apache-2.0",
+    "repo": "unsloth/Qwen3-Coder-Next-GGUF",
+    "revision": "ce09c67b53bc8739eef83fe67b2f5d293c270632",
+    "license": "apache-2.0",
+    "quant": "Q4_K_M",
+    "files": [
+      {
+        "path": "Qwen3-Coder-Next-Q4_K_M.gguf",
+        "bytes": 48528320544,
+        "sha256": "9e6032d2f3b50a60f17ce8bf5a1d85c71af9b53b89c7978020ae7c660f29b090",
+        "vision": false
+      }
+    ]
+  },
+  {
+    "id": "qwen4-35b-a3b",
+    "enabled": false,
+    "status": "UNQUALIFIED",
+    "base": "Qwen/Qwen4-35B-A3B",
+    "baseRevision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+    "baseLicense": "apache-2.0",
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "license": "apache-2.0",
+    "quant": "UD-Q4_K_M",
+    "files": [
+      {
+        "path": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "bytes": 23664328800,
+        "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433",
+        "vision": false
+      },
+      {
+        "path": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+        "bytes": 11520258240,
+        "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+        "vision": false
+      },
+      {
+        "path": "mmproj-F16.gguf",
+        "bytes": 899283200,
+        "sha256": "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6",
+        "vision": true
+      }
+    ]
+  }
+]

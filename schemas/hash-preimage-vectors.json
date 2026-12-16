@@ -1,0 +1,28 @@
+{
+  "format": "qml-cjson-1",
+  "vectors": [
+    {
+      "input": {
+        "b": 2,
+        "a": 1
+      },
+      "canonical_utf8_text": "{\"a\":1,\"b\":2}",
+      "canonical_utf8_hex": "7b2261223a312c2262223a327d",
+      "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777"
+    },
+    {
+      "input": {
+        "note": "ภาษาไทย",
+        "active": false,
+        "items": [
+          "x",
+          null,
+          3
+        ]
+      },
+      "canonical_utf8_text": "{\"active\":false,\"items\":[\"x\",null,3],\"note\":\"ภาษาไทย\"}",
+      "canonical_utf8_hex": "7b22616374697665223a66616c73652c226974656d73223a5b2278222c6e756c6c2c335d2c226e6f7465223a22e0b8a0e0b8b2e0b8a9e0b8b2e0b984e0b897e0b8a2227d",
+      "sha256": "cc246d185a0e2430905893e5f5a8515c57986f2119abbb458c166cfd9bee4c79"
+    }
+  ]
+}

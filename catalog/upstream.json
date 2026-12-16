@@ -1,0 +1,96 @@
+[
+  {
+    "id": "agent-browser",
+    "source": "https://github.com/vercel-labs/agent-browser",
+    "path": "README.md",
+    "blob": "a9274711b317ebcc3067f55582787680532f49dd",
+    "licenseFile": "LICENSE",
+    "licenseBlob": "8226d363f88a734e52cc79ead7a5588cc55e76f7"
+  },
+  {
+    "id": "anthropic-skills",
+    "source": "https://github.com/anthropics/skills",
+    "path": "README.md",
+    "blob": "4171c2c9eba15bf2bdefb496d941ba559368438b",
+    "note": "Inspect module licenses and exact revision before any activation."
+  },
+  {
+    "id": "bmad",
+    "source": "https://github.com/bmad-code-org/BMAD-METHOD",
+    "path": "README.md",
+    "blob": "4544302ffbf8ebbb48ab28bd85d0e17e6b0d4eaf",
+    "licenseFile": "LICENSE",
+    "licenseBlob": "557212d307dbed13aa72e8f158c9e4a626a3243a"
+  },
+  {
+    "id": "context7",
+    "source": "https://github.com/upstash/context7",
+    "path": "README.md",
+    "blob": "4c806dab8b5b7852523be8f07282c0ee134eb8f2",
+    "licenseFile": "LICENSE",
+    "licenseBlob": "17900de42d69131467aaa7a53fa88b92d238dc63"
+  },
+  {
+    "id": "github-mcp",
+    "source": "https://github.com/github/github-mcp-server",
+    "path": "README.md",
+    "blob": "eb2aaf7f41efa8ff8739384f074a072a6f07cb52",
+    "licenseFile": "LICENSE",
+    "licenseBlob": "9a9cc50d37ea399f7ccc2f14b6c6d4cc4de02efc"
+  },
+  {
+    "id": "gsd-core",
+    "source": "https://github.com/open-gsd/gsd-core",
+    "path": "README.md",
+    "blob": "82770333164cd599dfa2f1ee44cc66997913cc40",
+    "licenseFile": "LICENSE",
+    "licenseBlob": "d47f8ea21c0c46de01da7f0f61f92d4bee44631b"
+  },
+  {
+    "id": "playwright-cli",
+    "source": "https://github.com/microsoft/playwright-cli",
+    "path": "README.md",
+    "blob": "9671f532ef96fec39e17a7d578ec5daa7c93937c",
+    "licenseFile": "LICENSE",
+    "licenseBlob": "cefe596afef12e19a8e5e923f1a04c7da3188760"
+  },
+  {
+    "id": "playwright-mcp",
+    "source": "https://github.com/microsoft/playwright-mcp",
+    "path": "README.md",
+    "blob": "f892130eb358f3bb46d054a9f082b58c19e3a112",
+    "licenseFile": "LICENSE",
+    "licenseBlob": "cefe596afef12e19a8e5e923f1a04c7da3188760"
+  },
+  {
+    "id": "serena",
+    "source": "https://github.com/oraios/serena",
+    "path": "README.md",
+    "blob": "3370ac7db89c5d89599f869335056e35210058a1",
+    "licenseFile": "LICENSE",
+    "licenseBlob": "c738366dedbd850de1fc01a0d4d2777b23370e84"
+  },
+  {
+    "id": "supabase-agent-skills",
+    "source": "https://github.com/supabase/agent-skills",
+    "path": "README.md",
+    "blob": "528beca0861b4a42368c87f8190d6fa96df44900",
+    "licenseFile": "LICENSE",
+    "licenseBlob": "d3c9e94fbc6c28f66ecb5a01407d543c99c811b6"
+  },
+  {
+    "id": "superpowers-selected",
+    "source": "https://github.com/obra/superpowers",
+    "path": "README.md",
+    "blob": "881663f720be7160e1502c790eab011796d3f278",
+    "licenseFile": "LICENSE",
+    "licenseBlob": "abf0390320aa14406af7a520b9b0739fdda9bf08"
+  },
+  {
+    "id": "vercel-agent-skills",
+    "source": "https://github.com/vercel-labs/agent-skills",
+    "path": "README.md",
+    "blob": "396ef38284797174c737942a9cc84fc09680b705",
+    "note": "Inspect module licenses and exact revision before any activation."
+  }
+]

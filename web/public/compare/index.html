@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="th"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ModelVoyage · Simulation</title><link rel="stylesheet" href="workspace.css"><body><div id="workspace"><a id="skip-link" class="skip" href="#main">ข้ามไปเนื้อหา</a>
+      <header class="topbar">
+        <a href="/"><img src="/modelvoyage.svg" alt="ModelVoyage" width="180"></a>
+        <div class="topmeta">
+          <span class="crumb" id="workspace-crumb">DR-screening / พื้นที่จำลอง</span>
+          <div id="language-switch" class="lang" role="group" aria-label="ภาษา">
+            <button type="button" id="lang-th" data-action="language" data-value="th" class="active" aria-pressed="true">ไทย</button>
+            <button type="button" id="lang-en" data-action="language" data-value="en" aria-pressed="false" lang="en">EN</button>
+          </div>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <div id="app"><p class="muted">กำลังเปิดพื้นที่ทำงานจำลอง…</p></div>
+        <noscript><p>โปรดเปิด JavaScript เพื่อใช้พื้นที่จำลอง / Enable JavaScript to use the mock workspace.</p></noscript>
+      </main>
+      <dialog id="detail-dialog" aria-labelledby="detail-title">
+        <div class="dialog-head">
+          <div><h2 id="detail-title"></h2><p id="detail-subtitle"></p></div>
+          <button type="button" id="close-dialog" data-action="close-dialog">ปิด</button>
+        </div>
+        <div class="dialog-body" id="detail-body"></div>
+      </dialog>
+      <div id="live-announcement" class="sr-only" role="status" aria-live="polite"></div>
+    </div><script type="module" src="mount.mjs"></script></body></html>

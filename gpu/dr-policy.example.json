@@ -1,0 +1,14 @@
+{
+  "maintenanceHold": true,
+  "revision": null,
+  "ingress": { "exclusive": false, "service": null, "unit": null, "instance": null },
+  "probe": {
+    "url": null,
+    "tokenFile": null,
+    "windowMs": 300000,
+    "minSamples": 20,
+    "maxAgeMs": 10000,
+    "maxQAms": null,
+    "scope": {"source":null,"kind":null,"model":null,"build":null,"revision":null,"uuid":null}
+  }
+}

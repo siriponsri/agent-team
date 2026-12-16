@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:qml:agent-team:qa-budget:1",
+  "title": "qa-budget",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "profile_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "telemetry_max_age_seconds": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "gpu_uuid": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "measured_peak_vram_gib": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "qa_reserve_gib": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "min_mem_available_gib": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "max_qa_latency_degradation_percent": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "qa_error_budget": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "baseline_artifact_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "owner_policy_record_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "qualification_status": {
+      "enum": [
+        "NOT_RUN",
+        "PASS",
+        "FAIL"
+      ]
+    },
+    "is_synthetic": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "profile_id",
+    "enabled",
+    "telemetry_max_age_seconds",
+    "gpu_uuid",
+    "measured_peak_vram_gib",
+    "qa_reserve_gib",
+    "min_mem_available_gib",
+    "max_qa_latency_degradation_percent",
+    "qa_error_budget",
+    "baseline_artifact_id",
+    "owner_policy_record_id",
+    "qualification_status",
+    "is_synthetic"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "enabled": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "telemetry_max_age_seconds": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "gpu_uuid": {
+            "type": "string",
+            "minLength": 1
+          },
+          "measured_peak_vram_gib": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "qa_reserve_gib": {
+            "type": "number",
+            "minimum": 0
+          },
+          "min_mem_available_gib": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "max_qa_latency_degradation_percent": {
+            "type": "number",
+            "minimum": 0
+          },
+          "qa_error_budget": {
+            "type": "number",
+            "minimum": 0
+          },
+          "baseline_artifact_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          },
+          "owner_policy_record_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          },
+          "qualification_status": {
+            "const": "PASS"
+          },
+          "is_synthetic": {
+            "const": false
+          }
+        }
+      }
+    }
+  ]
+}

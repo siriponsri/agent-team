@@ -1,0 +1,48 @@
+{
+  "document_kind": "design_intent_not_runtime_configuration",
+  "status": "DOCUMENTS_ONLY",
+  "project": "agent-team",
+  "full_scope": true,
+  "protocol_versions_are_not_product_editions": true,
+  "builder_preference": {
+    "surface": "GPT Work",
+    "model_label_as_requested": "Astra 6.3",
+    "effort_label_as_requested": "Medium",
+    "set_in_ui": true,
+    "application_inference_id": false
+  },
+  "placement": {
+    "production_control_plane": "QML",
+    "production_agent_loop": "QML",
+    "production_catalog": "QML",
+    "workspace_execution": "bound_runner",
+    "development": "separate_control_plane_and_runner_processes"
+  },
+  "defaults": {
+    "language": "TypeScript",
+    "workspace_manager": "pnpm",
+    "node_version": "resolve_and_pin_supported_LTS",
+    "central_database": "PostgreSQL",
+    "runner_journal": "SQLite",
+    "web": "React/Vite",
+    "ui_language": "th",
+    "ui_other_language": "en",
+    "model_policy": "local-only"
+  },
+  "required_client_paths": [
+    "vscode-ahp",
+    "cli",
+    "t3-acp-forwarding",
+    "openbot-acp-or-mcp",
+    "antigravity-mcp"
+  ],
+  "authorization_scope": {
+    "source_build": true,
+    "local_preparation": true,
+    "remote_deployment": false,
+    "change_dr_qa_processes": false,
+    "external_publish": false,
+    "large_model_transfer": false
+  }
+}
+

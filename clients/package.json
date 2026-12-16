@@ -1,0 +1,6 @@
+{
+  "name": "@agent-team/clients",
+  "private": true,
+  "type": "module",
+  "exports": "./cli.ts"
+}

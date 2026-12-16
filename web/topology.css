@@ -1,0 +1,216 @@
+.flow {
+  --sub: #afc4d4;
+  --ink: #ecf7ff;
+  --rule: #33495c;
+  color: var(--ink);
+  background: #0e1c29;
+  border-radius: 18px;
+  padding: 22px 26px;
+  overflow: hidden;
+}
+.flow h2,
+.flow strong,
+.flow b {
+  color: var(--ink);
+}
+.flow small {
+  font-size: 13px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--sub);
+}
+.flow .connected,
+.flow a {
+  color: #80eed1;
+}
+.flow a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+.flow button,
+.flow select {
+  color: var(--ink);
+  background: #192d3c;
+  border: 1px solid #354d5f;
+  box-shadow: none;
+  font-size: 13px;
+  border-radius: 10px;
+  min-height: 38px;
+  padding: 7px 12px;
+  width: auto;
+}
+.flow select {
+  max-width: min(260px, 100%);
+}
+.flow button:hover,
+.flow button[aria-pressed="true"] {
+  border-color: #78dfd0;
+  background: #1e3c48;
+}
+.ft-map {
+  display: grid;
+  grid-template-columns: 24% 1fr 23% 1fr 26%;
+  background: radial-gradient(circle, #293e4c 1px, transparent 1px) 0 0/17px
+    17px;
+  padding: 18px 1%;
+  margin: 14px 0;
+  align-items: stretch;
+}
+.ft-left,
+.ft-tasks {
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+.ft-map button {
+  margin: 5px 0;
+  justify-content: flex-start;
+  align-self: center;
+  gap: 13px;
+  width: 100%;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 10px 15px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.ft-map button > svg {
+  flex: none;
+  color: #9fbacc;
+  width: 21px;
+  height: 21px;
+}
+.ft-map button[data-task="succeeded"] > svg,
+.ft-map button[data-task="running"] > svg {
+  color: #78ebca;
+}
+.ft-map button[data-task="running"] {
+  border-color: #54c7ae;
+}
+.ft-map button small {
+  font-weight: 400;
+  display: block;
+  font-size: 12px;
+}
+.ft-map .ft-core {
+  flex-direction: column;
+  text-align: center;
+  gap: 0;
+  justify-content: center;
+  border-color: transparent;
+  background: transparent;
+  padding: 0;
+  display: flex;
+}
+.ft-map .ft-core > svg {
+  width: 132px;
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 18px #43dbab25);
+}
+.ft-core b {
+  font-size: 19px;
+}
+.ft-lines {
+  position: relative;
+}
+.ft-lines svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #527181;
+  stroke-width: 1.5;
+}
+.ft-lines path {
+  vector-effect: non-scaling-stroke;
+}
+.ft-lines .moving {
+  stroke: #7bead3;
+  stroke-width: 3;
+  stroke-dasharray: 10 7;
+}
+.ft-desc,
+.ft-empty {
+  padding-top: 16px;
+  border-top: 1px solid #293f50;
+}
+.ft-empty {
+  margin-top: 16px;
+}
+.ft-desc > div {
+  flex: 1;
+  min-width: 180px;
+}
+@keyframes travel {
+  to {
+    stroke-dashoffset: -34;
+  }
+}
+@keyframes beacon {
+  50% {
+    box-shadow: 0 0 0 4px #70e4bf40;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flow[data-animating="true"] .moving {
+    animation: travel 1.2s linear infinite;
+  }
+  .flow[data-animating="true"] button[data-task="running"] {
+    animation: beacon 1.9s ease-in-out infinite;
+  }
+}
+@media (max-width: 740px) {
+  .flow {
+    padding: 17px 14px;
+  }
+  .ft-map {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 0;
+  }
+  .ft-left,
+  .ft-tasks {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ft-map button {
+    margin: 0;
+    gap: 6px;
+    font-size: 13px;
+    padding: 8px;
+    height: 100%;
+  }
+  .ft-map button > svg {
+    width: 16px;
+    height: 16px;
+  }
+  .ft-map .ft-core > svg {
+    width: 92px;
+  }
+  .ft-lines {
+    width: 2px;
+    height: 28px;
+    background: #517485;
+  }
+  .ft-lines svg {
+    display: none;
+  }
+  .flow[data-animating="true"] .ft-lines:has(.moving) {
+    background: #7bead3;
+  }
+  .flow select {
+    max-width: 100%;
+    width: 100%;
+  }
+  .flow .row {
+    max-width: 100%;
+  }
+}
