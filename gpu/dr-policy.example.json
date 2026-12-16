@@ -1,6 +1,7 @@
 {
   "maintenanceHold": true,
   "revision": null,
+  "maxPsi": null,
   "ingress": { "exclusive": false, "service": null, "unit": null, "instance": null },
   "probe": {
     "url": null,

@@ -56,8 +56,12 @@ function settings() {
       rp.qa_priority === true,
     "site policy",
   );
-  const binding = hex(JSON.stringify({ site, cfg, budget, owners }));
-  const probe = { ...cfg.probe, maxQAms: budget.maxQAms };
+  const dr = json("/etc/agent-team/dr-policy.json");
+  check(Number.isFinite(dr.maxPsi) && dr.maxPsi >= 0 && dr.maxPsi <= 100 &&
+    Number.isFinite(policy.maxPsi) && policy.maxPsi >= 0, "DR pressure policy");
+  policy.maxPsi = Math.min(policy.maxPsi, dr.maxPsi);
+  const binding = hex(JSON.stringify({ site, cfg, budget, owners, dr }));
+  const probe = { ...cfg.probe, maxQAms: budget.maxQAms, dr };
   const image = existsSync(dir + "/config/engine.id")
     ? read(dir + "/config/engine.id").trim()
     : null;
@@ -95,7 +99,7 @@ async function observe(probe:any){
     const st=statSync(path)
     check(st.uid===0 && st.isFile() && realpathSync(path)===path && !(st.mode&0o022),'DR policy permissions')
     const policy=json(path)
-    check(policy.maintenanceHold===false,'DR maintenance')
+    check(policy.maintenanceHold===false && JSON.stringify(policy)===JSON.stringify(probe.dr),'DR maintenance or policy change')
     return policy
   }
   const policy=load()

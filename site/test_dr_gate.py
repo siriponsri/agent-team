@@ -39,3 +39,16 @@ class Gate(unittest.TestCase):
         with patch.object(f,'artifact',return_value=[1]),patch.object(f,'check',return_value={'policyDigest':'b'}):
             r=dict(binding=f.digest({}),service='test',instance=[1],tool='proof',policyDigest='a')
             with self.assertRaisesRegex(ValueError,'policy changed'): f.review({'id':'test'}, {}, r)
+
+    def test_pressure_requires_evidence(self):
+        row='some avg10=0.25 avg60=0.10 avg300=0.05 total=123'
+        self.assertEqual(f.host_pressure(0.25,row),0.25)
+        for limit in [0.24,None,False,float('nan'),-1,101]:
+            with self.assertRaises(ValueError): f.host_pressure(limit,row)
+        for data in ['',row+'\n'+row,row.replace('some','full')]:
+            with self.assertRaises(ValueError): f.host_pressure(1,data)
+    def test_swap_counters(self):
+        with patch.object(f.Path,'read_text',return_value='pswpin 3\npswpout 4\n'):
+            self.assertEqual(f.swap_activity(),{'pswpin':'3','pswpout':'4'})
+        with patch.object(f.Path,'read_text',return_value='pswpin 3\n'):
+            with self.assertRaises(ValueError): f.swap_activity()

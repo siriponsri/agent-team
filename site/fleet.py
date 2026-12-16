@@ -236,7 +236,7 @@ def dr_policy():
     raw=p.read_bytes()
     policy=json.loads(raw)
     require(policy.get('maintenanceHold') is False,'DR maintenance')
-    return {**policy['probe'],'policyDigest':hashlib.sha256(raw).hexdigest(),'ingress':policy.get('ingress')}
+    return {**policy['probe'],'maxPsi':policy.get('maxPsi'),'policyDigest':hashlib.sha256(raw).hexdigest(),'ingress':policy.get('ingress')}
 
 def verify_projection(signal,policy,now):
     require(signal['policyDigest']==policy['policyDigest'],'DR policy changed')
@@ -248,9 +248,22 @@ def verify_projection(signal,policy,now):
     require(type(signal['samples']) is int and signal['samples']>=max(20,policy['minSamples'])
         and policy['windowMs']==300000,'DR coverage')
 
+def host_pressure(limit,pressure):
+    require(type(limit) in (int,float) and math.isfinite(limit) and 0<=limit<=100,'pressure policy')
+    rows=re.findall(r'^some avg10=([0-9]+(?:[.][0-9]+)?) ',pressure,re.M)
+    require(len(rows)==1 and 0<=float(rows[0])<=limit,'memory pressure')
+    return float(rows[0])
+
+def swap_activity():
+    raw=Path('/proc/vmstat').read_text()
+    hits=re.findall(r'^(pswpin|pswpout) ([0-9]+)$',raw,re.M)
+    require(len(hits)==2 and len(dict(hits))==2,'swap counters')
+    return dict(hits)
+
 def check(s,c,probe=False):
     policy=dr_policy()
     started=clock()
+    swap_before=swap_activity()
     gpu,ram=inventory(c['services'])
     q=Path(c['qa']['file'])
     require(q.is_file() and q.resolve()==q and q.stat().st_uid==0 and not q.stat().st_mode&0o022,'QA source')
@@ -267,10 +280,13 @@ def check(s,c,probe=False):
     scope=signal['scope']
     require(scope['source']==c['qa']['source'] and scope['uuid'] in gpu,'DR scope')
     require(all(d['reserve']>0 and d['peak']>0 for d in s['model']['devices']) and c['qa']['ramReserve']>0,'unconfigured reserves')
+    require(swap_activity()==swap_before,'swap activity')
+    psi=host_pressure(policy['maxPsi'],Path('/proc/pressure/memory').read_text())
     require(dr_policy()==policy,'DR policy drift')
     now=clock()
+    require(0<=now-started<=min(10000,c['qa']['ageMs']),'host inventory expired')
     verify_projection(signal,policy,now)
-    return dict(admit(s,c,signal,gpu,ram,now,probe),policyDigest=policy['policyDigest'])
+    return dict(admit(s,c,signal,gpu,ram,now,probe),psi=psi,policyDigest=policy['policyDigest'])
 def challenge(s,c):
     require(s['mode']=='adopted' and 'probe' in s['grants'],'probe denied')
     ident=artifact(s,True)
