@@ -1,0 +1,73 @@
+import {useEffect,useState} from 'react'
+export type Row=Record<string,any>
+export function refresh(){window.dispatchEvent(new Event('mv-read'))}
+export function useRemote(){
+ const [data,set]=useState<Row>()
+ useEffect(()=>{
+ if(document.body.dataset.mode==='demo'){const show=()=>set(fixture());show();window.addEventListener('mv-read',show);return ()=>window.removeEventListener('mv-read',show)}
+ let current=0
+ async function read(){
+ const id=++current
+ try{
+ const res=await fetch('/status.json',{credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(5000)})
+ if(!res.ok || !res.headers.get('content-type')?.includes('application/json'))throw Error()
+ const raw=await res.text()
+ if(raw.length>131072)throw Error()
+ const body=JSON.parse(raw)
+ if(!Array.isArray(body.servers)||body.servers.length>32)throw Error()
+ const servers=body.servers.map((v,i)=>{
+ const age=Date.now()-Date.parse(v.at)
+ if(typeof v.at!=='string'||!(age>=0&&age<60000))throw Error()
+ function nums(o,keys){
+ return Object.fromEntries(keys.filter(k=>Number.isFinite(o[k])&&o[k]>=0&&o[k]<=1e12&&(!['cpu','util'].includes(k)||o[k]<=100)).map(k=>[k,o[k]]))
+ }
+ const gpus=(v.gpus??[]).slice(0,16).map((g,j)=>({name:'GPU',uuid:'device-'+j,...nums(g,['util','vram','vramTotal'])}))
+ const models=(v.models??[]).slice(0,64).map((m,j)=>({name:'Model '+(j+1),runtime:'Local',status:['loaded','available','offline','error'].includes(m.status)?m.status:'unknown',...nums(m,['queue','errors','requests','tokensPerSec'])}))
+ const sample={at:new Date(v.at).toISOString(),gpus,models,issues:[],...nums(v,['cpu','ram','ramTotal'])}
+ if(!Object.hasOwn(sample,'cpu')&&!Object.hasOwn(sample,'ram')&&!gpus.some(g=>Object.hasOwn(g,'vram'))&&!models.length)throw Error()
+ return {id:'host-'+i,name:'Server '+(i+1),enabled:true,online:true,lastSeen:sample.at,sample,history:[sample]}
+ })
+ if(id===current)set(old=>({servers:servers.map(h=>{
+ const prior=old?.servers?.find(x=>x.id===h.id)?.history??[]
+ const last=Date.parse(prior.at(-1)?.at)
+ const next=Date.parse(h.sample.at)
+ if(next<last)return null
+ return {...h,history:[...(next-last>60000?[]:prior.filter(x=>x.at!==h.sample.at)),h.sample].slice(-60)}
+ }).filter(Boolean),models:[]}))
+ }catch{if(id===current)set({servers:[]})}
+ }
+ read()
+ const timer=setInterval(read,10000)
+ window.addEventListener('mv-read',read)
+ return ()=>{++current;clearInterval(timer);window.removeEventListener('mv-read',read)}
+ },[])
+ return {data}
+}
+import {Server, Cpu, Boxes, RefreshCw, RadioTower} from 'lucide-react'
+function Blank(){
+return <section className="idle" role="status">
+ <div><span className="caption"><RadioTower/>SERVER HEALTH</span>
+ <h2>ยังไม่มีข้อมูลล่าสุด</h2>
+ <p>เมื่อได้รับข้อมูลจากเซิร์ฟเวอร์ หน้านี้จะแสดงการใช้ทรัพยากรและสถานะโมเดลโดยอัตโนมัติ</p>
+ <button onClick={refresh}><RefreshCw/>ตรวจอีกครั้ง</button></div>
+ <div className="map" aria-hidden="true">
+ <svg viewBox="0 0 380 220" fill="none">
+ <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ceddf0"/></pattern></defs>
+ <path fill="url(#dots)" d="M0 0H380V220H0z"/>
+ <g stroke="#9db7dc"><ellipse cx="190" cy="110" rx="147" ry="82"/><ellipse cx="190" cy="110" rx="110" ry="58"/><path d="M52 82H96Q112 82 112 98T128 114H190M190 114H250Q270 114 270 130T290 146H326" strokeWidth="2" strokeDasharray="4 5"/></g>
+ </svg><Server className="server"/><Cpu className="chip"/><Boxes className="boxes"/>
+ </div>
+ </section>
+}
+function fixture(){
+const now=Date.now()
+const history=Array.from({length:48},(_,i)=>({
+ at:new Date(now-(47-i)*10000).toISOString(),
+ cpu:Math.round(31+9*Math.sin(i*.49)+5*Math.cos(i*.69)),
+ ram:26000,ramTotal:65536,issues:[],
+ gpus:[0,1].map(j=>({uuid:'demo-'+j,name:'GPU',vram:j?5300:12800,vramTotal:16384,util:Math.round(57+20*Math.sin(i*.35+j)+12*Math.sin(i*.86)+7*Math.cos(i*1.6))})),
+ models:[{name:'Atlas Code',runtime:'Local',status:'loaded',requests:24,queue:2,errors:0},{name:'Orbit Vision',runtime:'Local',status:'available'},{name:'Nova Text',runtime:'Local',status:'offline'}]
+}))
+return {servers:[{id:'demo',name:'Demo Server',sample:history.at(-1),lastSeen:history.at(-1).at,enabled:true,online:true,history}],models:[]}
+}
+export function Load({source}){return source.data?.servers.length?null:source.data?<Blank/>:<p>กำลังตรวจสอบข้อมูล</p>}

@@ -1,0 +1,35 @@
+import {createRoot} from 'react-dom/client'
+import {useEffect,useState} from 'react'
+import {Eye, FlaskConical,ArrowLeft, RadioTower,ArrowUp} from 'lucide-react'
+import './theme.css'
+import Voyage from './Voyage'
+import logo from './modelvoyage.svg'
+import './reader.css'
+
+export function App(){
+ const [demo,choose]=useState(false)
+ const [scroll,set]=useState(0)
+ useEffect(()=>{
+ const update=()=>set(window.scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))
+ window.addEventListener('scroll',update,{passive:true})
+ return ()=>window.removeEventListener('scroll',update)
+ },[])
+ function toggle(){
+ window.scrollTo(0,0)
+ document.body.dataset.mode=demo?'reader':'demo'
+ set(0)
+ choose(!demo)
+ }
+ return <>
+ <header className="bar"><div className="inner">
+ <img src={logo} width="175" height="40" alt="ModelVoyage"/>
+ <span className="mode">{demo?<FlaskConical/>:<Eye/>}{demo?'ข้อมูลจำลอง':'อ่านอย่างเดียว'}</span>
+ <button className="switch" onClick={toggle}>{demo?<ArrowLeft/>:<FlaskConical/>}{demo?'กลับหน้าจริง':'ดูตัวอย่าง'}</button>
+ </div><div aria-hidden="true" className="progress" style={{transform:'scaleX('+Math.min(1,scroll)+')'}}/></header>
+ <main>
+ {demo&&<div className="synthetic" role="note"><FlaskConical/>SYNTHETIC_DEMO <span>ตัวเลขทั้งหมดเป็นข้อมูลจำลอง</span></div>}
+ <Voyage key={String(demo)}/>
+ <footer><span><RadioTower/>ModelVoyage</span>{scroll>0.1&&<button aria-label="กลับขึ้นด้านบน" onClick={()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}><ArrowUp/>ด้านบน</button>}</footer>
+ </main></>
+}
+createRoot(document.getElementById('root')!).render(<App/>)
