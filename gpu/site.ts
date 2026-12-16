@@ -103,11 +103,13 @@ async function observe(probe:any){
     return policy
   }
   const policy=load()
-  const qa=await fetchDr({...policy.probe,maxQAms:Math.min(policy.probe.maxQAms,probe.maxQAms),
+  const qa=await fetchDr({...policy.probe,allowVerifiedIdle:false,maxQAms:Math.min(policy.probe.maxQAms,probe.maxQAms),
     minSamples:Math.max(20,policy.probe.minSamples,probe.minSamples),
     maxAgeMs:Math.min(10000,policy.probe.maxAgeMs,probe.maxAgeMs)})
   check(JSON.stringify(load())===JSON.stringify(policy),'DR policy drift')
-  return {...qa,status:'healthy' as const}
+  const p95 = qa.p95
+  if (typeof p95 !== 'number' || !Number.isFinite(p95) || qa.status !== 'healthy') throw Error('managed QA requires active samples')
+  return {...qa,p95,status:'healthy' as const}
 }
 async function stableQA() {
   const { probe } = settings();
