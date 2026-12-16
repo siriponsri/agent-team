@@ -1,3 +1,4 @@
+import Receipts from "./Receipts.tsx";
 import {codingOnly} from "./api.tsx";
 import Voyage from "./Voyage.tsx";
 import React, { useState, useEffect } from "react";
@@ -820,7 +821,7 @@ function App() {
           data-page={page || "voyage"}
         >
           <Problem error={issue} />
-          {page === "jobs" && id && /^[a-zA-Z0-9_-]+$/.test(id) ? (
+          {page === "receipts" ? <Receipts /> : page === "jobs" && id && /^[a-zA-Z0-9_-]+$/.test(id) ? (
             <Job id={id} />
           ) : (
             screen.view

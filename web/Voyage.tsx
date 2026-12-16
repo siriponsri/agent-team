@@ -270,6 +270,7 @@ export default function Voyage({ en, admin }: { en: boolean; admin: boolean }) {
   }
   return (
     <section className="stack voyage" aria-label="ModelVoyage">
+      <a href="#receipts">{t("ค้นหาผลทดสอบ", "Find test results")}</a>
       <Fleet en={en}/>
       <div className="spread">
         <div>
